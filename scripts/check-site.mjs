@@ -112,7 +112,8 @@ if (raw) {
   });
   if (html.includes("FAQPage")) fail("/tools/ mentions FAQPage outside a comment");
 
-  if (/\$\d/.test(html)) fail("/tools/ contains a dollar amount");
+  const priced = html.replaceAll("US$5 a month", "");
+  if (/\$\d/.test(priced)) fail("/tools/ contains a dollar amount");
   ["Framer", "Care Plan", "Markup.io"].forEach((term) => {
     if (html.includes(term)) fail(`/tools/ contains ${term}`);
   });

@@ -378,12 +378,21 @@
     --amber-right: #D99403;
     color: var(--text);
   }
-  .tools-page #compare .tools-page__eyebrow { color: var(--text); }
-  .tools-page #compare h2 { margin-bottom: 32px; max-width: 760px; color: var(--text); font-weight: 700; }
-  .tools-page #compare h3,
-  .tools-page #compare h4,
-  .tools-page #compare p,
-  .tools-page #compare li { color: var(--text); }
+  .tools-page #compare .cmp-copy .tools-page__eyebrow,
+  .tools-page #compare .cmp-custom .tools-page__eyebrow,
+  .tools-page #compare .cmp-who { color: var(--text); }
+  .tools-page #compare .cmp-panel h3,
+  .tools-page #compare .cmp-panel h4,
+  .tools-page #compare .cmp-panel p,
+  .tools-page #compare .cmp-panel li,
+  .tools-page #compare .cmp-custom h3,
+  .tools-page #compare .cmp-custom h4,
+  .tools-page #compare .cmp-custom p,
+  .tools-page #compare .cmp-custom li { color: var(--text); }
+  .tools-page .cmp-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .tools-page .cmp-actions .cmp-btn + .cmp-btn { margin-left: 0; }
+  .tools-page .cmp-plain { margin: 0 0 16px; font-size: 15px; line-height: 23px; }
+  .tools-page .cmp-card .cmp-link { margin-top: 16px; align-self: flex-start; }
   .tools-page .cmp-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
   .tools-page .cmp-tab {
     font-family: inherit; font-size: 15px; font-weight: 600; line-height: 20px;
@@ -411,11 +420,15 @@
     color: var(--text); padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px; background: var(--rust);
   }
   .tools-page .cmp-caveat p { font-size: 15px; line-height: 23px; max-width: 46ch; }
+  .tools-page .cmp-caveat p + p { margin-top: 8px; }
   .tools-page .cmp-points { display: flex; flex-direction: column; }
   .tools-page .cmp-point { padding: 32px 48px; border-bottom: 1px solid var(--line); flex: 1; }
   .tools-page .cmp-point:last-child { border-bottom: none; }
   .tools-page .cmp-point h4 { font-size: 17px; line-height: 26px; font-weight: 600; margin: 0 0 8px; }
   .tools-page .cmp-point p { font-size: 15px; line-height: 23px; max-width: 40ch; }
+  .tools-page .cmp-intro { margin: 0 0 28px; max-width: 680px; }
+  .tools-page .cmp-hosts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px; border-top: 1px solid var(--line); }
+  .tools-page .cmp-hosts .cmp-caveat { margin-top: 8px; }
   .tools-page .cmp-glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px; border-top: 1px solid var(--line); }
   .tools-page .cmp-glance .cmp-who { grid-column: 1 / -1; margin: 4px 0 0; }
   .tools-page .cmp-cell { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
@@ -433,7 +446,9 @@
   .tools-page .cmp-custom h3 { font-size: 22px; line-height: 32.9px; font-weight: 700; margin-bottom: 12px; }
   .tools-page .cmp-custom > .cmp-lede { margin-bottom: 32px; max-width: 680px; }
   .tools-page .cmp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tools-page .cmp-cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tools-page .cmp-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; }
+  .tools-page .cmp-logo { align-self: flex-start; height: 36px; width: auto; max-width: 100%; margin: 0 0 16px; }
   .tools-page .cmp-name { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; line-height: 20px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 500; margin: 0 0 8px; color: var(--text); }
   .tools-page .cmp-best { font-size: 18px; line-height: 26px; font-weight: 700; margin: 0 0 16px; }
   .tools-page .cmp-list { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 23px; }
@@ -502,9 +517,9 @@
   html.js .tools-page .qz-bar i { transform: scaleX(0); transition: transform 0.9s var(--ease) 0.6s; }
   html.js .tools-page .qz-in .qz-bar i { transform: none; }
   @media (max-width: 900px) {
-    .tools-page .cmp-detail, .tools-page .cmp-cards { grid-template-columns: 1fr; }
+    .tools-page .cmp-detail, .tools-page .cmp-cards, .tools-page .cmp-cards--four { grid-template-columns: 1fr; }
     .tools-page .cmp-copy { border-right: none; border-bottom: 1px solid var(--line); }
-    .tools-page .cmp-glance { grid-template-columns: 1fr; }
+    .tools-page .cmp-glance, .tools-page .cmp-hosts { grid-template-columns: 1fr; }
     .tools-page .qz-panels { grid-template-columns: 1fr; }
     .tools-page .qz-strip { grid-template-columns: 1fr; }
     .tools-page .qz-h { font-size: 32px; line-height: 38px; }
@@ -513,7 +528,7 @@
     .tools-page .cmp-tabs { gap: 8px; }
     .tools-page .cmp-tab { padding: 10px 16px; font-size: 14px; }
     .tools-page .cmp-copy, .tools-page .cmp-point { padding: 28px 20px; }
-    .tools-page .cmp-glance { padding: 16px; }
+    .tools-page .cmp-glance, .tools-page .cmp-hosts { padding: 16px; }
   }
   @media (max-width: 480px) {
     .tools-page .qz-row { grid-template-columns: 44px minmax(0, 1fr); }
@@ -551,7 +566,46 @@
   .tools-page__cta h2 { max-width: 640px; margin-inline: auto; }
   .tools-page__cta .tools-page__actions { justify-content: center; }
 
-  .tools-page__foot { padding: 48px 0 24px; }
+  /* Intro and job cards only. The compare tabs below stay in normal flow. */
+  #compare.tools-page__section { margin-top: 0; padding-top: 0; }
+  .tools-page__jump { display: block; height: 0; }
+  .tools-page__front {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    padding: 48px 0 120px;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--bg);
+  }
+  .tools-page__front .tools-page__wrap {
+    width: 100%;
+    max-width: none;
+    padding-inline: 40px;
+  }
+  .tools-page__front .tools-page__platforms-copy { max-width: 65ch; margin-top: 16px; }
+
+  .tools-page__foot.tools-page__section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-bottom: -96px;
+    padding: 120px 0 48px;
+    border-top: 0;
+    background: var(--bg);
+  }
+  .tools-page__foot-bg { position: absolute; inset: 0; z-index: 0; }
+  .tools-page__foot-bg img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .tools-page__foot .tools-page__wrap { position: relative; z-index: 1; }
   .tools-page__footgrid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 28px; }
   .tools-page__foot h2 { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 14px; font-weight: 400; letter-spacing: 1.4px; text-transform: uppercase; }
   .tools-page__foot ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -559,6 +613,10 @@
   .tools-page__base img { width: 120px; height: 37px; }
 
   @media (max-width: 900px) {
+    .tools-page__front .tools-page__wrap { padding-inline: 20px; }
+    .tools-page__front .tools-page__trio { grid-template-columns: 1fr; }
+    /* The round Ask button sits in the right 72px. Keep card text to its left. */
+    .tools-page__front .tools-page__use { padding-right: 84px; }
     .tools-page__hero, .tools-page__split, .tools-page__duo, .tools-page__footgrid { grid-template-columns: 1fr; }
     .tools-page__grid4 { grid-template-columns: 1fr 1fr; }
     .tools-page .site-header { padding: 24px 40px; }
@@ -832,103 +890,16 @@
     </div>
   </section>
 
-  <section class="tools-page__section" id="platforms">
-    <div class="tools-page__wrap">
-      <p class="tools-page__eyebrow">[ 03 ] Platforms</p>
-      <h2>Squarespace, Cloudflare and Shopify. <span class="tools-page__tone">These are the three I use.</span></h2>
-      <p style="max-width:640px;margin-top:16px">Squarespace is best for managing the site yourself, and it doesn't accept custom code. Shopify is for products. Cloudflare is my preferred host for a custom static site, and this site is built on it. A custom build is hand-written code, so it needs a host. It has no visual editor, and I keep access to your site after launch for further changes. See the FAQ on <a href="/faqs/#can-i-update-the-website-myself-after-launch">updating your site after launch</a>.</p>
-      <div class="tools-page__cards">
-        <article class="tools-page__card reveal" style="--i:0">
-          <div class="tools-page__preview tools-page__preview--split" aria-hidden="true">
-            <div class="tools-page__steps">
-              <div class="tools-page__tick is-on"><span class="tools-page__box"></span><span>Pages</span></div>
-              <div class="tools-page__tick is-on"><span class="tools-page__box"></span><span>Design</span></div>
-              <div class="tools-page__tick is-on"><span class="tools-page__box"></span><span>Launch</span></div>
-            </div>
-            <div class="tools-page__bars"><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="tools-page__card-body">
-            <p class="tools-page__eyebrow">Platform</p>
-            <h2>Squarespace</h2>
-            <p>Fast, low-maintenance sites you can update yourself</p>
-            <p class="tools-page__eyebrow tools-page__kicker">Core compromise</p>
-            <p>Limited data model, checkout and workflow control</p>
-            <a class="tools-page__btn tools-page__btn--amber" href="https://nicolesteinmetz.com/pricing/squarespace/">Open the quoter</a>
-          </div>
-        </article>
-        <article class="tools-page__card reveal" style="--i:1">
-          <div class="tools-page__preview tools-page__preview--split" aria-hidden="true">
-            <div class="tools-page__steps">
-              <div class="tools-page__row"><span>Cart</span><span>Ready</span></div>
-              <!-- Item count only. A dollar total would be an invented price. -->
-              <div class="tools-page__row"><span>Items</span><span data-count="4">4</span></div>
-              <div class="tools-page__row"><span>Order</span><span>Placed</span></div>
-            </div>
-            <svg class="tools-page__pie" viewBox="0 0 140 140" width="120" height="120" aria-hidden="true">
-              <path class="s1" d="M70 70 L70 18 A52 52 0 0 1 115 96 Z"></path>
-              <path class="s2" d="M70 70 L115 96 A52 52 0 0 1 25 96 Z"></path>
-              <path class="s3" d="M70 70 L25 96 A52 52 0 0 1 70 18 Z"></path>
-            </svg>
-          </div>
-          <div class="tools-page__card-body">
-            <p class="tools-page__eyebrow">Platform</p>
-            <h2>Shopify</h2>
-            <p>Reliable hosted commerce with a strong admin</p>
-            <p class="tools-page__eyebrow tools-page__kicker">Core compromise</p>
-            <p>Polish often relies on paid apps and Shopify's conventions</p>
-            <a class="tools-page__btn tools-page__btn--amber" href="https://nicolesteinmetz.com/pricing/shopify/">Open the quoter</a>
-          </div>
-        </article>
-        <article class="tools-page__card reveal" style="--i:2">
-          <div class="tools-page__preview tools-page__preview--side" aria-hidden="true">
-            <svg class="tools-page__ringchart" viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">
-              <circle class="tools-page__ringtrack" cx="70" cy="70" r="52"></circle>
-              <circle class="tools-page__ringarc tools-page__ringarc--blue" cx="70" cy="70" r="52"></circle>
-              <circle class="tools-page__ringtrack" cx="70" cy="70" r="36"></circle>
-              <circle class="tools-page__ringarc tools-page__ringarc--amber" cx="70" cy="70" r="36"></circle>
-            </svg>
-            <div class="tools-page__map"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          </div>
-          <div class="tools-page__card-body">
-            <p class="tools-page__eyebrow">Hosting</p>
-            <h2>Cloudflare Pages</h2>
-            <p>Very fast delivery with flexible infrastructure</p>
-            <p class="tools-page__eyebrow tools-page__kicker">Core compromise</p>
-            <p>You are running a technical platform, not a self-contained CMS</p>
-            <a class="tools-page__btn tools-page__btn--amber" href="https://nicolesteinmetz.com/pricing/cloudflare/">Open the quoter</a>
-          </div>
-        </article>
-        <article class="tools-page__card reveal" style="--i:3">
-          <div class="tools-page__preview tools-page__preview--split" aria-hidden="true">
-            <div class="tools-page__log-lines"><span>Building</span><span>Preview ready</span><span>Publish</span></div>
-            <div class="tools-page__dotgraph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="tools-page__card-body">
-            <p class="tools-page__eyebrow">Hosting</p>
-            <h2>Netlify</h2>
-            <p>Familiar deploys, private previews and built-in forms</p>
-            <p class="tools-page__eyebrow tools-page__kicker">Core compromise</p>
-            <p>Usage-based billing and platform-specific features</p>
-            <a class="tools-page__btn tools-page__btn--amber" href="https://nicolesteinmetz.com/pricing/netlify/">Open the quoter</a>
-          </div>
-        </article>
-        <!-- Vercel card left out until it is decided.
-        <article class="tools-page__card">
-          <div class="tools-page__card-body">
-            <h2>Vercel</h2>
-            <a class="tools-page__btn tools-page__btn--amber" href="https://nicolesteinmetz.com/pricing/vercel/">Open the quoter</a>
-          </div>
-        </article>
-        -->
-      </div>
-    </div>
-  </section>
-
-  <section class="tools-page__section" id="fits">
-    <div class="tools-page__wrap">
-      <p class="tools-page__eyebrow">[ 04 ] Which one fits</p>
-      <h2>Which one fits you? <span class="tools-page__tone">Choose by the job.</span></h2>
-      <div class="tools-page__trio">
+  <section class="tools-page__section" id="compare">
+    <div id="platforms" class="tools-page__jump"></div>
+    <div id="fits" class="tools-page__jump"></div>
+    <div id="which-one-fits" class="tools-page__jump"></div>
+    <div class="tools-page__front">
+      <div class="tools-page__wrap">
+        <p class="tools-page__eyebrow">[ 03 ] Platforms</p>
+        <h2>Which platform fits? <span class="tools-page__tone">Choose by the job.</span></h2>
+        <p class="tools-page__platforms-copy">Squarespace is best for managing the site yourself, and it doesn't accept custom code. Shopify is for products. Cloudflare is my preferred host for a custom static site, and this site is built on it. A custom build is hand-written code, so it needs a host. It has no visual editor, and I keep access to your site after launch for further changes. See the FAQ on <a href="/faqs/#can-i-update-the-website-myself-after-launch">updating your site after launch</a>.</p>
+        <div class="tools-page__trio">
         <article class="tools-page__use reveal" style="--i:0">
           <div class="tools-page__use-vis" aria-hidden="true"><svg width="64" height="40" viewBox="0 0 64 40"><rect x="2" y="2" width="60" height="36" rx="4" fill="none" stroke="currentColor"/></svg></div>
           <p class="tools-page__eyebrow tools-page__tag">Brochure</p>
@@ -948,17 +919,14 @@
           <p class="tools-page__eyebrow tools-page__tag">Custom</p>
           <h2>A custom build when a template can't</h2>
           <p>A custom build when a template can't do what you need.</p>
-          <a class="tools-page__btn tools-page__btn--line" href="#compare" style="margin-top:16px">Compare the hosts</a>
+          <a class="tools-page__btn tools-page__btn--line" href="#tabs" style="margin-top:16px">Compare the hosts</a>
         </article>
       </div>
+      </div>
     </div>
-  </section>
-
-  <section class="tools-page__section" id="compare">
     <div class="tools-page__wrap">
-      <p class="tools-page__eyebrow">[ 05 ] Compare</p>
-      <h2 id="compare-title">The five platforms at a glance. Choose by the job.</h2>
-
+      <p class="cmp-intro">All three host a hand-built site well. The difference is how your domain is set up. I'll recommend one, so you don't need to choose.</p>
+      <div id="custom-builds" class="tools-page__jump"></div>
       <div class="cmp-tabs" role="tablist" aria-label="Platforms" id="tabs">
         <button class="cmp-tab" type="button" role="tab" id="tab-cloudflare" data-target="cloudflare" aria-selected="true" aria-controls="panel-cloudflare" tabindex="0">Cloudflare</button>
         <button class="cmp-tab" type="button" role="tab" id="tab-shopify" data-target="shopify" aria-selected="false" aria-controls="panel-shopify" tabindex="-1">Shopify</button>
@@ -967,15 +935,28 @@
       </div>
 
       <div class="cmp-panel" id="panel-cloudflare" role="tabpanel" aria-labelledby="tab-cloudflare" tabindex="0">
-        <div class="cmp-detail">
+                <div class="tools-page__preview tools-page__preview--side" aria-hidden="true">
+          <svg class="tools-page__ringchart" viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">
+            <circle class="tools-page__ringtrack" cx="70" cy="70" r="52"></circle>
+            <circle class="tools-page__ringarc tools-page__ringarc--blue" cx="70" cy="70" r="52"></circle>
+            <circle class="tools-page__ringtrack" cx="70" cy="70" r="36"></circle>
+            <circle class="tools-page__ringarc tools-page__ringarc--amber" cx="70" cy="70" r="36"></circle>
+          </svg>
+          <div class="tools-page__map"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+<div class="cmp-detail">
           <div class="cmp-copy">
             <p class="tools-page__eyebrow">Platform — Cloudflare</p>
             <h3>The infrastructure behind a custom build</h3>
             <p class="cmp-lede">Cloudflare is the network a hand-built site runs on — domain, hosting and delivery in one account you own, built to handle real traffic without extra setup.</p>
-            <a class="cmp-btn" href="/pricing/cloudflare/">See Cloudflare pricing</a>
+            <div class="cmp-actions"><a class="cmp-btn" href="/pricing/cloudflare/">See Cloudflare pricing</a><a class="tools-page__btn tools-page__btn--amber" href="/pricing/cloudflare/">Open the quoter</a></div>
             <div class="cmp-caveat">
               <span class="cmp-pill">Worth knowing</span>
               <p>This is infrastructure, not a client-run platform — someone has to own the account and the ongoing decisions. Moving DNS here can interrupt email if MX records aren't copied across first — a one-time step, and no risk when it's handled properly at launch.</p>
+            </div>
+            <div class="cmp-caveat">
+              <span class="cmp-pill">For custom builds</span>
+              <p>Forms: handled by a one-off form service, included in your build.</p>
             </div>
           </div>
           <div class="cmp-points">
@@ -991,12 +972,25 @@
       </div>
 
       <div class="cmp-panel" id="panel-shopify" role="tabpanel" aria-labelledby="tab-shopify" tabindex="0" hidden>
-        <div class="cmp-detail">
+                <div class="tools-page__preview tools-page__preview--split" aria-hidden="true">
+          <div class="tools-page__steps">
+            <div class="tools-page__row"><span>Cart</span><span>Ready</span></div>
+            <!-- Item count only. A dollar total would be an invented price. -->
+            <div class="tools-page__row"><span>Items</span><span data-count="4">4</span></div>
+            <div class="tools-page__row"><span>Order</span><span>Placed</span></div>
+          </div>
+          <svg class="tools-page__pie" viewBox="0 0 140 140" width="120" height="120" aria-hidden="true">
+            <path class="s1" d="M70 70 L70 18 A52 52 0 0 1 115 96 Z"></path>
+            <path class="s2" d="M70 70 L115 96 A52 52 0 0 1 25 96 Z"></path>
+            <path class="s3" d="M70 70 L25 96 A52 52 0 0 1 70 18 Z"></path>
+          </svg>
+        </div>
+<div class="cmp-detail">
           <div class="cmp-copy">
             <p class="tools-page__eyebrow">Platform — Shopify</p>
             <h3>The commerce engine underneath</h3>
             <p class="cmp-lede">Once selling is the job, Shopify runs the parts that matter most — checkout, inventory, fulfilment — so the build can focus on how it looks and feels.</p>
-            <a class="cmp-btn" href="/pricing/shopify/">See Shopify pricing</a>
+            <div class="cmp-actions"><a class="cmp-btn" href="/pricing/shopify/">See Shopify pricing</a><a class="tools-page__btn tools-page__btn--amber" href="/pricing/shopify/">Open the quoter</a></div>
             <div class="cmp-caveat">
               <span class="cmp-pill">Worth knowing</span>
               <p>Shopify is a retail operating platform, not a finished storefront — expect to add apps as needs grow, and Shopify's own transaction fee applies if payments run through anything other than Shopify Payments.</p>
@@ -1015,12 +1009,20 @@
       </div>
 
       <div class="cmp-panel" id="panel-squarespace" role="tabpanel" aria-labelledby="tab-squarespace" tabindex="0" hidden>
-        <div class="cmp-detail">
+                <div class="tools-page__preview tools-page__preview--split" aria-hidden="true">
+          <div class="tools-page__steps">
+            <div class="tools-page__tick is-on"><span class="tools-page__box"></span><span>Pages</span></div>
+            <div class="tools-page__tick is-on"><span class="tools-page__box"></span><span>Design</span></div>
+            <div class="tools-page__tick is-on"><span class="tools-page__box"></span><span>Launch</span></div>
+          </div>
+          <div class="tools-page__bars"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+<div class="cmp-detail">
           <div class="cmp-copy">
             <p class="tools-page__eyebrow">Platform — Squarespace</p>
             <h3>Built for hands-on control</h3>
             <p class="cmp-lede">Squarespace keeps editing in reach after launch — content, pages, pricing, all from the same screen the site was built in. Built by a Squarespace Platinum Expert (Top 1%), so the setup holds up long after handover.</p>
-            <a class="cmp-btn" href="/pricing/squarespace/">See Squarespace pricing</a>
+            <div class="cmp-actions"><a class="cmp-btn" href="/pricing/squarespace/">See Squarespace pricing</a><a class="tools-page__btn tools-page__btn--amber" href="/pricing/squarespace/">Open the quoter</a></div>
             <div class="cmp-caveat">
               <span class="cmp-pill">Worth knowing</span>
               <p>Squarespace buys speed and simple day-to-day ownership — it's a poorer fit if the business later needs it to behave like Shopify, a CRM or a custom app.</p>
@@ -1044,8 +1046,7 @@
             <p class="tools-page__eyebrow">Platform — Vercel and Netlify</p>
             <h3>A deploy pipeline for custom code</h3>
             <p class="cmp-lede">Netlify runs the other kind of custom build — lean hosting with a workflow built around fast, git-based deploys, so changes go out clean without the overhead of managing servers.</p>
-            <a class="cmp-btn" href="/pricing/netlify/">See Netlify pricing</a>
-            <a class="cmp-btn" href="/pricing/vercel/">See Vercel pricing</a>
+            <div class="cmp-actions"><a class="cmp-btn" href="/pricing/netlify/">See Netlify pricing</a><a class="cmp-btn" href="/pricing/vercel/">See Vercel pricing</a><a class="tools-page__btn tools-page__btn--amber" href="/pricing/netlify/">Open the quoter</a></div>
             <div class="cmp-caveat">
               <span class="cmp-pill">Worth knowing</span>
               <p>Netlify is excellent at publishing a custom site reliably — it isn't a full backend. Like Cloudflare, moving DNS here can interrupt email if records aren't copied across first.</p>
@@ -1066,43 +1067,26 @@
           <div class="cmp-cell"><div class="cmp-label"><span class="cmp-dot cmp-dot--amber"></span>Core compromise</div><p>Business sites need a paid plan</p></div>
           <div class="cmp-cell"><div class="cmp-label"><span class="cmp-dot cmp-dot--rust"></span>Avoid when</div><p>You only need a simple site, where Cloudflare or Netlify will serve you well</p></div>
         </div>
-      </div>
-
-      <div class="cmp-custom" id="custom-builds" aria-labelledby="custom-title" role="region">
-        <p class="tools-page__eyebrow">Custom builds</p>
-        <h3 id="custom-title">Which custom-build platform suits you?</h3>
-        <p class="cmp-lede">All three host a hand-built site well. The difference is how your domain is set up — I'll recommend one, so you don't need to choose.</p>
-        <div class="cmp-cards">
-          <article class="cmp-card">
-            <h4 class="cmp-name">Cloudflare</h4>
-            <p class="cmp-best">Very fast delivery with flexible infrastructure</p>
-            <ul class="cmp-list">
-              <li><strong>Forms:</strong> handled by a one-off form service, included in your build.</li>
-              <li><strong>Avoid when:</strong> you need low-skill, day-to-day ownership.</li>
-            </ul>
-            <div class="cmp-catch"><p>Your domain's settings move to Cloudflare, so I review your email setup first.</p></div>
-          </article>
-          <article class="cmp-card">
-            <h4 class="cmp-name">Netlify</h4>
-            <p class="cmp-best">Keep your existing domain provider</p>
-            <ul class="cmp-list">
-              <li><strong>Forms:</strong> built in, with no extra service needed.</li>
-              <li><strong>Plan:</strong> most business sites need a paid plan so I can manage the site with you.</li>
-              <li><strong>Avoid when:</strong> you expect no technical stewardship at all.</li>
-            </ul>
-            <div class="cmp-catch"><p>If the monthly allowance runs out, the site pauses — I set you up on the right plan from day one.</p></div>
-          </article>
-          <article class="cmp-card">
-            <h4 class="cmp-name">Vercel</h4>
-            <p class="cmp-best">For more app-like projects</p>
-            <ul class="cmp-list">
-              <li><strong>Hosting:</strong> business sites need a paid plan.</li>
-              <li><strong>Avoid when:</strong> you only need a simple site, where Cloudflare or Netlify will serve you well.</li>
-            </ul>
-            <div class="cmp-catch"><p>I only recommend Vercel when your project clearly needs it.</p></div>
-          </article>
+        <div class="cmp-hosts">
+          <div>
+            <p class="tools-page__eyebrow">Netlify</p>
+            <div class="cmp-caveat">
+              <span class="cmp-pill">For custom builds</span>
+              <p>Keep your existing domain provider.</p>
+              <p>Forms: built in, with no extra service needed.</p>
+              <p>Plan: most business sites need a paid plan so I can manage the site with you.</p>
+              <p>If the monthly allowance runs out, the site pauses. I set you up on the right plan from day one.</p>
+            </div>
+          </div>
+          <div>
+            <p class="tools-page__eyebrow">Vercel</p>
+            <div class="cmp-caveat">
+              <span class="cmp-pill">For custom builds</span>
+              <p>Hosting: business sites need a paid plan.</p>
+              <p>I only recommend Vercel when your project clearly needs it.</p>
+            </div>
+          </div>
         </div>
-        <p class="cmp-foot">Hosting accounts are set up in your business's name, with access for me.</p>
       </div>
 
       <table class="tools-page__compare-source">
@@ -1143,6 +1127,61 @@
           </tr>
         </tbody>
       </table>
+      <p class="cmp-foot">Hosting accounts are set up in your business's name, with access for me.</p>
+
+      <div class="cmp-custom" id="under-the-hood">
+        <h3>What's under the hood of a custom build</h3>
+        <p class="cmp-lede">A custom site is built from a few tools working together. Here's what each one does and why you'd need it.</p>
+        <div class="cmp-cards cmp-cards--four">
+          <article class="cmp-card">
+            <img class="cmp-logo" src="/assets/logos/hood/astro.png" alt="" width="381" height="100" aria-hidden="true">
+            <h4 class="cmp-name">Astro</h4>
+            <p class="cmp-best">The builder that makes a custom site fast.</p>
+            <p class="cmp-plain">Astro is a tool developers use to build websites. It prepares every page ahead of time, so visitors get a light, quick site instead of one that assembles itself on every visit. It also lets a header, footer or blog post be written once and used everywhere.</p>
+            <ul class="cmp-list">
+              <li><strong>Genuine strength:</strong> Very fast, low-cost sites with shared parts and content pages like blogs and case studies.</li>
+              <li><strong>Core compromise:</strong> It's a developer tool, so layout changes go through me rather than a drag-and-drop editor.</li>
+              <li><strong>Avoid when:</strong> You want to design and edit the pages yourself. Squarespace suits that better.</li>
+            </ul>
+          </article>
+          <article class="cmp-card">
+            <img class="cmp-logo" src="/assets/logos/hood/emdash.png" alt="" width="471" height="118" aria-hidden="true">
+            <h4 class="cmp-name">EmDash</h4>
+            <p class="cmp-best">A familiar editor for your blog and case studies.</p>
+            <p class="cmp-plain">A CMS is the admin area where you write and edit content without touching code. EmDash is an open-source one built to work with Astro. It feels like WordPress: pages, posts, media, drafts, scheduled publishing and preview links.</p>
+            <ul class="cmp-list">
+              <li><strong>Genuine strength:</strong> You can update posts and case studies yourself, in an editor that feels familiar.</li>
+              <li><strong>Core compromise:</strong> It's one more service to set up and keep updated.</li>
+              <li><strong>Avoid when:</strong> The site is a handful of pages that rarely change.</li>
+            </ul>
+            <a class="cmp-link" href="https://emdashcms.com/">emdashcms.com</a>
+          </article>
+          <article class="cmp-card">
+            <img class="cmp-logo" src="/assets/logos/hood/github.png" alt="" width="732" height="95" aria-hidden="true">
+            <h4 class="cmp-name">Git repo</h4>
+            <p class="cmp-best">The saved history of your website.</p>
+            <p class="cmp-plain">Git records every change made to a site, like unlimited undo. A repo (repository) is the project folder stored online, usually on GitHub. It acts as a backup, makes handovers easy, and can publish the site automatically whenever a change is saved.</p>
+            <ul class="cmp-list">
+              <li><strong>Genuine strength:</strong> Every change is recorded and reversible, and updates go live without manual uploading.</li>
+              <li><strong>Core compromise:</strong> It's technical, so it's something I look after for you.</li>
+              <li><strong>Avoid when:</strong> You're on Squarespace or Shopify. They handle this for you.</li>
+            </ul>
+            <a class="cmp-link" href="https://github.com/">github.com</a>
+          </article>
+          <article class="cmp-card">
+            <img class="cmp-logo" src="/assets/logos/hood/cloudflare.png" alt="" width="1024" height="345" aria-hidden="true">
+            <h4 class="cmp-name">Cloudflare Workers plan</h4>
+            <p class="cmp-best">Runs the behind-the-scenes jobs your site needs.</p>
+            <p class="cmp-plain">Plain pages and images are free to serve on Cloudflare. A Worker is a small program that runs when something needs to happen, like sending a form, checking for spam or saving an enquiry. The free plan covers 100,000 of these a day, and if a site goes over, they stop until the next day. The paid plan starts at US$5 a month and includes 10 million a month, with no charge for data transfer.</p>
+            <ul class="cmp-list">
+              <li><strong>Genuine strength:</strong> Cheap, fast behind-the-scenes jobs, and you only pay more if your site is busy.</li>
+              <li><strong>Core compromise:</strong> Heavy use is billed by usage, so costs can grow with traffic.</li>
+              <li><strong>Avoid when:</strong> The site is plain pages with no forms or custom features. The free plan is enough.</li>
+            </ul>
+            <a class="cmp-link" href="/pricing/cloudflare/">See Cloudflare pricing</a>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1150,7 +1189,7 @@
     <div class="tools-page__wrap">
       <div class="qz-top">
         <div class="qz-copy">
-          <p class="qz-eyebrow">[ 06 ] The quote</p>
+          <p class="qz-eyebrow">[ 04 ] The quote</p>
           <h2 class="qz-h">Why tools appear on your quote. <span>At cost, so you can see exactly what you're paying for.</span></h2>
         </div>
         <p class="qz-p">Building a custom site takes some paid software. I list it as its own line on your quote, at cost, so you can see exactly what you're paying for. Cursor, Figma and Formspark are listed on custom builds. Adobe and Midjourney are optional extras I add only if your project needs them. See <a href="/pricing/">Pricing</a> for what applies to your platform.</p>
@@ -1183,7 +1222,7 @@
     <div class="tools-page__wrap">
       <div class="tools-page__split">
         <div>
-          <p class="tools-page__eyebrow">[ 07 ] Build tools</p>
+          <p class="tools-page__eyebrow">[ 05 ] Build tools</p>
           <h2>The tools I build with. <span class="tools-page__tone">Website design leads. These tools support it.</span></h2>
           <p style="margin-top:16px">AI is an edge layered on top of the design work, not a substitute for it. For how it applies to your project, read the FAQ on <a href="/faqs/#what-does-ai-integration-actually-mean-for-my-business">what AI integration means</a>.</p>
           <!-- [CONFIRM: only if true of Nic's workflow] Claude: helps me draft code and work through problems; I review the output. -->
@@ -1208,7 +1247,7 @@
 
   <section class="tools-page__section" id="faqs">
     <div class="tools-page__wrap">
-      <p class="tools-page__eyebrow">[ 08 ] FAQs</p>
+      <p class="tools-page__eyebrow">[ 06 ] FAQs</p>
       <h2>FAQs. <span class="tools-page__tone">Working with me.</span></h2>
       <div class="tools-page__faqs">
         <a class="tools-page__faq" href="https://www.nicolesteinmetz.com/faqs/#whats-the-process-start-to-finish"><h2>What's the process, start to finish?</h2><p>Ten steps, from the first call through to training once you're live.</p></a>
@@ -1222,7 +1261,7 @@
   <section class="tools-page__section tools-page__cta">
     <svg class="tools-page__dots" aria-hidden="true"></svg>
     <div class="tools-page__wrap">
-      <p class="tools-page__eyebrow">[ 09 ] Next</p>
+      <p class="tools-page__eyebrow">[ 07 ] Next</p>
       <h2>Next steps. <span class="tools-page__tone">Questions: contact.</span></h2>
       <!-- Two real examples — hidden until the facts and client permission are confirmed.
       **A multi-store food business on Shopify.** [NIC: confirm client permission before publishing] A food business with several locations needed online ordering and a loyalty app, but the owner didn't want to run a custom-coded site. I chose Shopify because it handles orders, payments and loyalty integrations in one system. The trade-off was apps and fees to budget for.
@@ -1238,6 +1277,9 @@
 </main>
 
 <footer class="tools-page__section tools-page__foot">
+  <div class="tools-page__foot-bg" aria-hidden="true">
+    <img src="/assets/img/footer-bg-dark.jpg" alt="" width="1024" height="419" loading="lazy" decoding="async">
+  </div>
   <div class="tools-page__wrap">
     <div class="tools-page__footgrid">
       <a href="/" aria-label="Nicole Steinmetz — home"><img src="/assets/svg/logo-white.svg" alt="Miss Nicole Steinmetz" width="160" height="78"></a>

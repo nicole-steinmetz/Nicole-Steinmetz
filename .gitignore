@@ -8,6 +8,15 @@ Thumbs.db
 # output, not the originals.
 assets/img/_source/
 
+# Local Astro/blog trial. Dependencies, build output, Wrangler state
+# and the encryption key stay on this machine.
+astro-blog/node_modules/
+astro-blog/dist/
+astro-blog/.wrangler/
+astro-blog/.astro/
+astro-blog/.env
+astro-blog/emdash-env.d.ts
+
 # Legacy: this project was built in Google Drive until 2026-08-24.
 # It now lives locally. Keeping these in case a stray sync artefact appears.
 *.gdoc

@@ -111,6 +111,47 @@ a { color: inherit; text-decoration: none; }
 }
 .pill--rust:hover .pill__icon path,
 .pill--rust:active .pill__icon path { fill: var(--blue); }
+
+/* Contact Us — silhouette traced from the supplied button.
+   Aspect stays locked so the arrow end remains a circle.
+   The mask sits on ::before so :focus-visible is not clipped. */
+.pill--contact {
+  --contact-mask: url("/assets/svg/contact-pill-mask.svg");
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: var(--contact-pill-w);
+  height: var(--contact-pill-h);
+  aspect-ratio: var(--contact-pill-ratio);
+  padding: 0 calc(var(--contact-pill-end) + var(--contact-pill-icon)) 0 var(--pill-pad-x);
+  gap: 0;
+  border-radius: 0;
+  justify-content: flex-start;
+  background: transparent;
+}
+.pill--rust.pill--contact,
+.pill--rust.pill--contact:hover,
+.pill--rust.pill--contact:active { background: transparent; }
+.pill--contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--rust);
+  -webkit-mask: var(--contact-mask) center / 100% 100% no-repeat;
+  mask: var(--contact-mask) center / 100% 100% no-repeat;
+}
+.pill--rust.pill--contact:hover::before,
+.pill--rust.pill--contact:active::before { background: var(--blue); }
+.pill--contact .pill__icon {
+  position: absolute;
+  top: 50%;
+  right: var(--contact-pill-end);
+  width: var(--contact-pill-icon);
+  height: var(--contact-pill-icon);
+  transform: translateY(-50%);
+}
+.pill--contact .pill__icon circle { fill: var(--on-dark); }
 .pill--blue .pill__icon path {
   fill: var(--blue);
   transition: fill var(--dur-fast) var(--ease);
@@ -197,9 +238,35 @@ a { color: inherit; text-decoration: none; }
 }
 .hero__video.is-ready { opacity: 1; }
 
-/* The clip fades toward white, then object-fit crops a little
-   of that fade on wide screens. This finishes the blend into
-   the page so the media edge doesn't read as a hard cut. */
+.hero__sound {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: var(--s-8);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--ink-focus);
+  color: var(--on-dark);
+  font: inherit;
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.hero__sound[hidden] { display: none; }
+.hero__sound-icon { width: 18px; height: 18px; flex: none; }
+.hero__sound-icon--on { display: none; }
+.hero__sound.is-on .hero__sound-icon--off { display: none; }
+.hero__sound.is-on .hero__sound-icon--on { display: block; }
+
+/* The designer clip stays busy through the bottom of the
+   frame. A taller, more opaque white fade covers that so the
+   copy below sits on paper rather than on the illustration. */
 .hero__media::after {
   content: "";
   position: absolute;
@@ -207,21 +274,29 @@ a { color: inherit; text-decoration: none; }
   left: 0;
   right: 0;
   bottom: 0;
-  height: 18%;
+  height: 36%;
   pointer-events: none;
-  background: linear-gradient(to top, var(--paper), transparent);
+  background: linear-gradient(
+    to top,
+    var(--paper) 0%,
+    var(--paper) 28%,
+    color-mix(in srgb, var(--paper) 88%, transparent) 52%,
+    color-mix(in srgb, var(--paper) 42%, transparent) 76%,
+    transparent 100%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__video { display: none; }
+  .hero__video,
+  .hero__sound { display: none; }
 }
 
-/* Same 60px overlap as the pricing, contact and FAQ banners.
-   The image bottom is near-white, so the eyebrow sits in the fade. */
+/* The designer clip stays busy through the fade, so the copy
+   starts further below the video and sits on the white page. */
 .hero__copy {
   position: relative;
   z-index: 1;
-  margin-top: -60px;
+  margin-top: var(--s-7);
   padding-bottom: 152px;   /* cta bottom 1023 → pillar icons 1175 */
   text-align: center;
 }
@@ -1687,10 +1762,13 @@ body:has(.process) .site-footer { margin-top: 0; }
     border-radius: var(--r-card);
   }
 
-  /* Phone banners share one ratio. The header is a single row. */
+  /* Phone banners share one ratio. The header is a single row.
+     The still sits left of centre, so the crop follows her;
+     the clip keeps the existing 62% window. */
   .hero__media img,
   .hero__media video { aspect-ratio: var(--banner-ratio-sm); object-position: 62% center; }
-  .hero__copy { margin-top: -32px; padding-bottom: 64px; }
+  .hero__media img { object-position: 28% center; }
+  .hero__copy { margin-top: var(--s-6); padding-bottom: 64px; }
   .hero__title {
     margin-top: var(--s-5);
     min-height: calc(var(--fs-h1) * var(--lh-tight) * var(--hero-title-lines-sm));

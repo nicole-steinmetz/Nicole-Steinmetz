@@ -27,11 +27,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400..700&display=swap">
 
-<link rel="stylesheet" href="/css/tokens.css?v=banner-sm">
-<link rel="stylesheet" href="/css/styles.css?v=proof-faces">
+<link rel="stylesheet" href="/css/tokens.css?v=contact-pill-2">
+<link rel="stylesheet" href="/css/styles.css?v=contact-pill-2">
 <script>document.documentElement.classList.add('js');</script>
 
-<link rel="preload" as="image" href="/assets/img/hero-1440.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/hero-1024.webp?v=scene-02" type="image/webp" fetchpriority="high">
 
 <script type="application/ld+json">
 {
@@ -64,11 +64,11 @@
         <li><a class="pill pill--amber" href="/pricing/">Pricing</a></li>
         <li><a class="pill pill--blue" href="/faqs/">FAQs</a></li>
         <li>
-          <a class="pill pill--rust pill--has-icon" href="/contact/">
+          <a class="pill pill--rust pill--contact" href="/contact/">
             Contact us
-            <svg class="pill__icon" viewBox="0 0 21 22" width="21" height="21" aria-hidden="true" focusable="false">
-              <circle cx="10.5" cy="10.5" r="10.5" fill="white"/>
-              <path d="M9.70506 13.2053L9.32397 13.2122C9.10548 13.2159 8.89669 13.2053 8.68282 13.2048L7.61808 13.2022L4.74074 13.2006C4.6308 13.2006 4.54488 13.2132 4.43494 13.2048C4.26264 13.1916 4.08342 13.2538 3.90927 13.1869C3.8058 13.1995 3.71572 13.2053 3.60163 13.1858L3.60024 8.37682L11.5181 8.37418L6.81571 2.99605C6.85174 2.96862 6.88177 2.97021 6.93258 2.95755L12.0198 2.96019C12.0928 3.05619 12.1376 3.11157 12.2309 3.18753L18.9048 10.8148L12.0752 18.6198L6.86237 18.6151L7.75989 17.5512L9.906 15.1111L11.556 13.2238L11.0511 13.2169C10.9236 13.2148 10.7892 13.1753 10.6622 13.2064C10.5439 13.2349 10.0095 13.1995 9.70506 13.2053Z" fill="currentColor"/>
+            <svg class="pill__icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+              <circle cx="16" cy="16" r="16"/>
+              <path d="M7.2 14.15h10.05l-3.55-3.55 2.05-2.05L22.7 16l-6.95 6.95-2.05-2.05 3.55-3.55H7.2z"/>
             </svg>
           </a>
         </li>
@@ -87,29 +87,36 @@
       <picture>
         <source
           type="image/webp"
-          srcset="/assets/img/hero-720.webp 720w,
-                  /assets/img/hero-1080.webp 1080w,
-                  /assets/img/hero-1440.webp 1440w,
-                  /assets/img/hero-2880.webp 2880w"
+          srcset="/assets/img/hero-720.webp?v=scene-02 720w,
+                  /assets/img/hero-1024.webp?v=scene-02 1024w"
           sizes="100vw">
-        <img src="/assets/img/hero-1440.jpg"
-             srcset="/assets/img/hero-720.jpg 720w,
-                     /assets/img/hero-1080.jpg 1080w,
-                     /assets/img/hero-1440.jpg 1440w,
-                     /assets/img/hero-2880.jpg 2880w"
+        <img src="/assets/img/hero-1024.jpg?v=scene-02"
+             srcset="/assets/img/hero-720.jpg?v=scene-02 720w,
+                     /assets/img/hero-1024.jpg?v=scene-02 1024w"
              sizes="100vw"
-             width="1440" height="703"
-             alt="Illustrated landscape blending a Japanese mountain and cherry-lined lake with an Australian city skyline"
+             width="1024" height="576"
+             alt="Illustrated train carriage with a red-haired woman looking out at green fields, a village and mountains"
              fetchpriority="high" decoding="async">
       </picture>
       <video class="hero__video"
              autoplay muted playsinline
              preload="none"
              disablepictureinpicture
-             width="992" height="432"
+             width="1470" height="630"
              aria-hidden="true">
-        <source src="/assets/video/hero.mp4?v=implementor" type="video/mp4">
+        <source src="/assets/video/hero.mp4?v=global-fast" type="video/mp4">
       </video>
+      <button class="hero__sound" type="button" aria-pressed="false" hidden>
+        <svg class="hero__sound-icon hero__sound-icon--off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M4 9v6h3.2L12 19V5L7.2 9H4z" fill="currentColor"/>
+          <path d="M16 9.2l5 5.6M21 9.2l-5 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="hero__sound-icon hero__sound-icon--on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M4 9v6h3.2L12 19V5L7.2 9H4z" fill="currentColor"/>
+          <path d="M15.2 9.2a3.4 3.4 0 0 1 0 5.6M17.6 7a6.2 6.2 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="hero__sound-label">Sound off</span>
+      </button>
     </div>
 
     <div class="hero__copy container">
@@ -511,7 +518,7 @@
 <script src="/js/tools-card.js" defer></script>
 <script src="/js/quote-card.js" defer></script>
 <script src="/js/project-card.js" defer></script>
-<script src="/js/hero-title.js?v=hero-clear" defer></script>
+<script src="/js/hero-title.js?v=hero-still" defer></script>
 <script src="/js/trusted-marquee.js" defer></script>
 <script src="/js/nav.js" defer></script>
 <script src="/js/faq-widget.js?v=faq-ask" defer></script>

@@ -1,7 +1,8 @@
 /* Hero video — plays once over the still. Reduced motion keeps
    the still and unloads the file. Autoplay can fail silently;
-   the still stays visible underneath. The handoff below brings
-   the main heading up when the clip ends. */
+   the still stays visible underneath. When the clip ends the
+   video fades out and the still comes back. The handoff below
+   brings the eyebrow up when the clip ends. */
 (function () {
   var video = document.querySelector(".hero__video");
   if (!video) return;
@@ -21,8 +22,20 @@
   video.loop = false;
   video.removeAttribute("loop");
 
+  var sound = document.querySelector(".hero__sound");
+  var soundLabel = sound && sound.querySelector(".hero__sound-label");
+
+  function syncSound() {
+    if (!sound) return;
+    var on = !video.muted;
+    sound.classList.toggle("is-on", on);
+    sound.setAttribute("aria-pressed", on ? "true" : "false");
+    if (soundLabel) soundLabel.textContent = on ? "Sound on" : "Sound off";
+  }
+
   function ready() {
     video.classList.add("is-ready");
+    if (sound && !video.ended) sound.hidden = false;
   }
   video.addEventListener("playing", ready, { once: true });
   if (video.readyState >= 3) ready();
@@ -30,9 +43,32 @@
   var play = function () {
     if (video.ended) return;
     var p = video.play();
-    if (p && p.catch) p.catch(function () {});
+    if (p && p.catch) {
+      p.catch(function () {
+        if (video.muted) return;
+        video.muted = true;
+        syncSound();
+        video.play().catch(function () {});
+      });
+    }
   };
   play();
+
+  function showStill() {
+    video.classList.remove("is-ready");
+    if (sound) sound.hidden = true;
+  }
+  video.addEventListener("ended", showStill);
+  if (video.ended) showStill();
+
+  if (sound) {
+    sound.addEventListener("click", function () {
+      video.muted = !video.muted;
+      if (!video.muted) video.volume = 1;
+      syncSound();
+      play();
+    });
+  }
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) video.pause();
@@ -41,9 +77,10 @@
 })();
 
 /* Banner clips don't loop cleanly. Play each one once, and if
-   the reader is still on it when it finishes, glide the main
-   heading to the top of the viewport. A scroll, wheel or
-   keypress before then leaves the page where they put it. */
+   the reader is still on it when it finishes, glide to the
+   eyebrow above the main heading so that line stays visible.
+   A scroll, wheel or keypress before then leaves the page
+   where they put it. */
 (function () {
   var videos = document.querySelectorAll(
     ".hero__video, .pricing-hero__video, .faq-hero__video"
@@ -83,21 +120,29 @@
     return null;
   }
 
+  /* Prefer the eyebrow that sits above the heading, so the
+     jump does not scroll that line off the top of the screen. */
+  function landAfter(video) {
+    var heading = headingAfter(video);
+    if (!heading) return null;
+    var prev = heading.previousElementSibling;
+    if (prev && prev.classList.contains("eyebrow")) return prev;
+    return heading;
+  }
+
   function handoff(video) {
     if (handedOff || video.dataset.handed === "1") return;
     video.dataset.handed = "1";
     if (!video.duration || video.currentTime < 0.5) return;
-    var heading = headingAfter(video);
-    if (!heading) return;
+    var target = landAfter(video);
+    if (!target) return;
     var gap = parseFloat(
       getComputedStyle(document.documentElement).getPropertyValue("--s-5")
     ) || 24;
-    var top = heading.getBoundingClientRect().top;
-    /* The clip fades to white and overlaps the heading. Scroll
-       far enough that the video itself has left the screen. */
-    var media = video.closest(".hero__media, .pricing-hero__media, .faq-hero__media") || video;
-    var videoClear = media.getBoundingClientRect().bottom;
-    var delta = Math.max(top - gap, videoClear);
+    var top = target.getBoundingClientRect().top;
+    /* Stop above the eyebrow. Scrolling far enough to clear
+       the video would push that line off the top of the screen. */
+    var delta = top - gap;
     if (delta <= 1) return;
     window.scrollTo({
       top: Math.max(0, window.scrollY + delta),

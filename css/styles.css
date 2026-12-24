@@ -112,22 +112,27 @@ a { color: inherit; text-decoration: none; }
 .pill--rust:hover .pill__icon path,
 .pill--rust:active .pill__icon path { fill: var(--blue); }
 
-/* Contact Us — silhouette traced from the supplied button.
-   Aspect stays locked so the arrow end remains a circle.
-   The mask sits on ::before so :focus-visible is not clipped. */
+/* Contact Us — one path for the pill, the waist and the blob.
+   The mask sits on ::before so :focus-visible is not clipped.
+   Label and icon are centred by flex and grid, not offsets. */
 .pill--contact {
   --contact-mask: url("/assets/svg/contact-pill-mask.svg");
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  width: var(--contact-pill-w);
-  height: var(--contact-pill-h);
-  aspect-ratio: var(--contact-pill-ratio);
-  padding: 0 calc(var(--contact-pill-end) + var(--contact-pill-icon)) 0 var(--pill-pad-x);
+  display: inline-flex;
+  align-items: center;
+  width: var(--contact-btn-w);
+  height: var(--contact-btn-h);
+  aspect-ratio: var(--contact-btn-ratio);
+  padding: 0;
   gap: 0;
   border-radius: 0;
-  justify-content: flex-start;
   background: transparent;
+  color: var(--on-dark);
+  font-size: var(--contact-btn-label);
+  letter-spacing: 0.01em;
+  line-height: 1;
 }
 .pill--rust.pill--contact,
 .pill--rust.pill--contact:hover,
@@ -137,21 +142,45 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--rust);
+  background: var(--btn-bg);
   -webkit-mask: var(--contact-mask) center / 100% 100% no-repeat;
   mask: var(--contact-mask) center / 100% 100% no-repeat;
 }
 .pill--rust.pill--contact:hover::before,
 .pill--rust.pill--contact:active::before { background: var(--blue); }
-.pill--contact .pill__icon {
-  position: absolute;
-  top: 50%;
-  right: var(--contact-pill-end);
-  width: var(--contact-pill-icon);
-  height: var(--contact-pill-icon);
-  transform: translateY(-50%);
+.btn-label-zone {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-inline: calc(var(--contact-btn-h) * 0.28);
+  line-height: 1;
 }
-.pill--contact .pill__icon circle { fill: var(--on-dark); }
+.btn-icon-zone {
+  flex-shrink: 0;
+  width: var(--contact-btn-h);
+  height: var(--contact-btn-h);
+  display: grid;
+  place-items: center;
+}
+.btn-icon-circle {
+  width: var(--contact-btn-circle);
+  height: var(--contact-btn-circle);
+  border-radius: 50%;
+  background: var(--on-dark);
+  color: var(--btn-bg);
+  display: grid;
+  place-items: center;
+}
+.pill--contact:hover .btn-icon-circle,
+.pill--contact:active .btn-icon-circle { color: var(--blue); }
+.btn-arrow {
+  width: 50%;
+  height: 50%;
+  display: block;
+}
 .pill--blue .pill__icon path {
   fill: var(--blue);
   transition: fill var(--dur-fast) var(--ease);

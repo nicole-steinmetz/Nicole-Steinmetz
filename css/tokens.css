@@ -12,6 +12,7 @@
 :root {
   /* ---- BRAND ---------------------------------------------- */
   --rust:        #894332;   /* primary CTA, CONTACT US pill     */
+  --btn-bg:      var(--rust); /* CONTACT US pill, same brown as the rust CTA */
   --rust-press:  #6E3527;   /* :active — derived, not in Figma  */
   --rust-tint:   #89433214; /* pricing tab active fill — rust @ 8% */
   --amber:       #F4A600;   /* PRICING pill                     */
@@ -86,16 +87,14 @@
   --pill-pad-x: 22px;
   --pill-line:  23.25px;
 
-  /* Contact Us silhouette, traced from the supplied button.
-     360×100 keeps the arrow end circular. Icon is 55% of the
-     51.25px pill height. End inset centres that circle in the lobe.
-     Percentage padding would resolve against the parent, so the
-     inset is a length taken from the locked button width. */
-  --contact-pill-ratio: 360 / 100;
-  --contact-pill-h:     calc(var(--pill-pad-y) * 2 + var(--pill-line));
-  --contact-pill-w:     calc(var(--contact-pill-h) * 360 / 100);
-  --contact-pill-icon:  28px;
-  --contact-pill-end:   calc(var(--contact-pill-w) * 0.11);
+  /* Contact Us silhouette. Height is the blob diameter.
+     Width is 3.58× height, matching the target button.
+     The white arrow circle is 55% of that blob. */
+  --contact-btn-h:      calc(var(--pill-pad-y) * 2 + var(--pill-line));
+  --contact-btn-ratio:  358 / 100;
+  --contact-btn-w:      calc(var(--contact-btn-h) * 358 / 100);
+  --contact-btn-circle: calc(var(--contact-btn-h) * 0.55);
+  --contact-btn-label:  calc(var(--contact-btn-h) * 0.3);
 
   /* ---- MOTION ---------------------------------------------- */
   --ease:      cubic-bezier(.2, .6, .2, 1);

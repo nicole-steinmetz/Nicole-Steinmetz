@@ -152,17 +152,24 @@
   .tools-page a.pill--rust:hover .pill__icon path,
   .tools-page a.pill--rust:active .pill__icon path { fill: var(--blue); }
   .tools-page a.pill--contact {
+    --btn-bg: var(--rust);
+    --contact-btn-h: 51.25px;
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    width: 184.5px;
-    height: 51.25px;
-    aspect-ratio: 360 / 100;
-    padding: 0 48.3px 0 22px;
+    display: inline-flex;
+    align-items: center;
+    width: calc(var(--contact-btn-h) * 358 / 100);
+    height: var(--contact-btn-h);
+    aspect-ratio: 358 / 100;
+    padding: 0;
     gap: 0;
     border-radius: 0;
-    justify-content: flex-start;
     background: transparent;
+    color: var(--text);
+    font-size: calc(var(--contact-btn-h) * 0.3);
+    letter-spacing: 0.01em;
+    line-height: 1;
   }
   .tools-page a.pill--rust.pill--contact,
   .tools-page a.pill--rust.pill--contact:hover,
@@ -172,21 +179,41 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--rust);
+    background: var(--btn-bg);
     -webkit-mask: url("/assets/svg/contact-pill-mask.svg") center / 100% 100% no-repeat;
     mask: url("/assets/svg/contact-pill-mask.svg") center / 100% 100% no-repeat;
   }
   .tools-page a.pill--rust.pill--contact:hover::before,
   .tools-page a.pill--rust.pill--contact:active::before { background: var(--blue); }
-  .tools-page a.pill--contact .pill__icon {
-    position: absolute;
-    top: 50%;
-    right: 20.3px;
-    width: 28px;
-    height: 28px;
-    transform: translateY(-50%);
+  .tools-page .btn-label-zone {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding-inline: calc(var(--contact-btn-h) * 0.28);
+    line-height: 1;
   }
-  .tools-page a.pill--contact .pill__icon circle { fill: var(--text); }
+  .tools-page .btn-icon-zone {
+    flex-shrink: 0;
+    width: var(--contact-btn-h);
+    height: var(--contact-btn-h);
+    display: grid;
+    place-items: center;
+  }
+  .tools-page .btn-icon-circle {
+    width: calc(var(--contact-btn-h) * 0.55);
+    height: calc(var(--contact-btn-h) * 0.55);
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--btn-bg);
+    display: grid;
+    place-items: center;
+  }
+  .tools-page a.pill--contact:hover .btn-icon-circle,
+  .tools-page a.pill--contact:active .btn-icon-circle { color: var(--blue); }
+  .tools-page .btn-arrow { width: 50%; height: 50%; display: block; }
 
   .tools-page__hero {
     min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
@@ -775,11 +802,14 @@
         <li><a class="pill pill--blue" href="/faqs/">FAQs</a></li>
         <li>
           <a class="pill pill--rust pill--contact" href="/contact/">
-            Contact us
-            <svg class="pill__icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
-              <circle cx="16" cy="16" r="16"/>
-              <path d="M7.2 14.15h10.05l-3.55-3.55 2.05-2.05L22.7 16l-6.95 6.95-2.05-2.05 3.55-3.55H7.2z"/>
-            </svg>
+            <span class="btn-label-zone">Contact us</span>
+            <span class="btn-icon-zone" aria-hidden="true">
+              <span class="btn-icon-circle">
+                <svg class="btn-arrow" viewBox="0 0 24 24" focusable="false">
+                  <path d="M4.5 12h12.2M12.2 6.2 18.8 12l-6.6 5.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
           </a>
         </li>
       </ul>

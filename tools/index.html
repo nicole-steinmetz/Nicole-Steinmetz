@@ -245,7 +245,7 @@
   .tools-page .orb-label {
     position: absolute; top: calc(100% + 10px); left: 50%; transform: translate(-50%, 4px); white-space: nowrap;
     font: 500 12px/20px "IBM Plex Mono", ui-monospace, monospace; color: var(--text); background: var(--bg);
-    border: 1px solid var(--btn-line); border-radius: 9999px; padding: 2px 12px; opacity: 0; pointer-events: none;
+    border: 1px solid var(--btn-line); border-radius: 6px; padding: 2px 12px; opacity: 0; pointer-events: none;
     transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
   }
   .tools-page .orb-node:hover .orb-label,
@@ -290,7 +290,7 @@
   .tools-page__grid4 { grid-template-columns: repeat(4, 1fr); }
   .tools-page__cards { grid-template-columns: 1fr 1fr; }
   .tools-page__trio, .tools-page__faqs { grid-template-columns: repeat(3, 1fr); }
-  .tools-page__cell, .tools-page__card, .tools-page__use, .tools-page__faq, .tools-page__panel, .tools-page__mock, .tools-page__callout {
+  .tools-page__cell, .tools-page__card, .tools-page__use, .tools-page__faq, .tools-page__mock, .tools-page__callout {
     border: 1px solid var(--line); border-radius: 12px; background: transparent;
   }
   .tools-page__cell, .tools-page__use, .tools-page__faq { padding: 24px; }
@@ -300,44 +300,102 @@
   .tools-page__env { flex: none; color: var(--text-muted); }
 
   .tools-page__split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
-  .tools-page__panel { padding: 20px; display: grid; gap: 12px; align-content: start; }
-  .tools-page__panel h3 { margin: 0; font-size: 16px; line-height: 25px; font-weight: 600; color: var(--text); }
-  .tools-page__route { position: relative; height: 34px; margin: 0 8px; }
-  .tools-page__route-line { position: absolute; left: 0; right: 0; top: 16px; border-top: 1px dashed var(--line); }
-  .tools-page__route-node {
-    position: absolute; top: 10px; width: 12px; height: 12px; margin-left: -6px;
-    border-radius: 50%; background: var(--line);
+  .tools-page #plan {
+    --well: #0B0B0C;
+    --module: #1A1B1E;
+    --edge-lit: #3A3F47;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -14 4.7'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .tools-page__route-pkt {
-    position: absolute; top: 7px; left: 0; width: 18px; height: 18px; margin-left: -9px;
-    border-radius: 50%;
+  .tools-page .dns { display: flex; flex-direction: column; min-width: 0; }
+  .tools-page .dns-tab {
+    align-self: flex-start; position: relative; z-index: 1; margin: 0 0 -1px; padding: 10px 20px 8px;
+    background: var(--module); border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0;
+    font: 400 14px/22px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.4px; color: var(--text);
   }
-  .tools-page__route-pkt--stop { background: var(--rust); }
-  .tools-page__route-pkt--go { background: var(--blue); }
-  .tools-page__route-pkt.is-done.tools-page__route-pkt--stop { left: 50%; }
-  .tools-page__route-pkt.is-done.tools-page__route-pkt--go { left: 100%; }
-  .tools-page__route-labels {
-    display: flex; justify-content: space-between;
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted);
+  .tools-page .dns-body {
+    position: relative; flex: 1; display: grid; gap: 16px; align-content: start; padding: 16px;
+    background: var(--module); border: 1px solid var(--line); border-radius: 0 12px 12px 12px;
   }
-  .tools-page__step {
-    display: flex; align-items: center; gap: 10px; min-height: 40px; margin: 0;
-    padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text-muted);
+  .tools-page .dns-body::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--grain);
+    opacity: 0.2; pointer-events: none;
   }
-  .tools-page__step i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
-  .tools-page__step.is-on { color: var(--text); }
-  .tools-page__step--bad.is-on i { background: var(--rust); }
-  .tools-page__step--good.is-on i { background: var(--blue); }
+  .tools-page .dns-well {
+    background: var(--well); border: 1px solid #000; border-radius: 8px;
+    box-shadow: 0 1px 0 var(--edge-lit), inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  }
+  .tools-page .dns-stage { padding: 12px 0; overflow: hidden; }
+  .tools-page .dns-stage svg { width: 100%; height: auto; }
+  .tools-page .dns-labels {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 4px 16px 0;
+    font: 400 12px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .tools-page .dns-labels span:nth-child(2) { text-align: center; }
+  .tools-page .dns-labels span:nth-child(3) { text-align: right; }
+  .tools-page .dns-wire { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+  .tools-page .dns-wire--cut { stroke: var(--btn-line); stroke-dasharray: 3 7; }
+  .tools-page .dns-slot { fill: none; stroke: var(--btn-line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+  .tools-page .dns-slab { fill: var(--blue); }
+  .tools-page .dns--bad .dns-slab { fill: var(--rust); }
+  .tools-page .dns-art { fill: none; stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; }
+  .tools-page .dns-hole { fill: var(--well); }
+  .tools-page .dns-micro { font: 400 9px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.6px; fill: var(--bg); }
+  .tools-page .dns--bad .dns-art { stroke: var(--text); }
+  .tools-page .dns--bad .dns-micro { fill: var(--text); }
+  .tools-page .dns-a { fill: var(--blue); }
+  .tools-page .dns-b { fill: var(--surface-light); }
+  .tools-page .dns-c { fill: var(--amber); }
+  .tools-page .dns-mail { stroke: var(--well); stroke-width: 1.5; }
+  .tools-page .dns-mail.is-stuck { fill: var(--rust); }
+  .tools-page .dns-lower { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; }
+  .tools-page .dns-tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; place-items: center; padding: 16px; }
+  .tools-page .dns-chip { width: 32px; height: 32px; color: var(--line); }
+  .tools-page .dns-chip--mx { color: var(--btn-line); }
+  .tools-page .dns--good .dns-chip--mx.is-on { color: var(--blue); }
+  .tools-page .dns--bad .dns-chip--mx.is-on { color: var(--rust); }
+  .tools-page .dns-chip .core { fill: none; }
+  .tools-page .dns--good .dns-chip--mx.is-on .core { fill: currentColor; }
+  .tools-page .dns-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+  .tools-page .dns-step {
+    position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 14px;
+    font: 400 14px/20px "IBM Plex Mono", ui-monospace, monospace; color: var(--text-muted);
+  }
+  .tools-page .dns-step i { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--btn-line); }
+  .tools-page .dns-step.is-on { color: var(--text); }
+  .tools-page .dns--good .dns-step.is-on i { background: var(--blue); }
+  .tools-page .dns--bad .dns-step.is-on i { background: var(--rust); }
+  .tools-page .dns-step + .dns-step::before {
+    content: ""; position: absolute; left: 17px; top: -21px; width: 1px; height: 16px; background: var(--text-muted);
+  }
+  .tools-page .dns-step + .dns-step::after {
+    content: ""; position: absolute; left: 14px; top: -12px; width: 6px; height: 6px;
+    border: solid var(--text-muted); border-width: 0 1px 1px 0; transform: rotate(45deg);
+  }
+  .tools-page .dns .tools-page__badge { padding: 0 0 0 4px; }
+  .tools-page .dns .tools-page__badge::before { border-radius: 4px; }
+  @media (max-width: 560px) {
+    .tools-page .dns-lower { grid-template-columns: minmax(0, 1fr); }
+    .tools-page .dns-tray { grid-template-columns: repeat(9, 1fr); gap: 4px; padding: 12px; }
+    .tools-page .dns-chip { width: 100%; height: auto; }
+    .tools-page .dns-micro { display: none; }
+  }
   .tools-page__route-replay { display: flex; justify-content: flex-end; margin-top: 16px; }
   .tools-page button.tools-page__btn { font-family: inherit; cursor: pointer; }
   .tools-page button.tools-page__btn--icon { width: 48px; min-width: 48px; padding: 0; }
   .tools-page button.tools-page__btn--icon svg { width: 20px; height: 20px; }
   .tools-page__badge {
-    justify-self: start; padding: 6px 12px; border-radius: 9999px; color: var(--text); font-weight: 700;
+    justify-self: start; display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 0 0 8px; color: var(--text); font-weight: 700;
   }
-  .tools-page__badge--bad { background: var(--rust); color: var(--text); }
-  .tools-page__badge--good { background: var(--blue); color: var(--bg); }
+  /* Pill shapes are for clickable things only. Status labels are a colour dot plus text. */
+  .tools-page__badge::before,
+  .tools-page .cmp-pill::before,
+  .tools-page .qz-badge::before,
+  .tools-page .qz-req::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+  .tools-page__badge::before { width: 16px; height: 16px; }
+  .tools-page__badge--bad::before { background: var(--rust); }
+  .tools-page__badge--good::before { background: var(--blue); }
 
   .tools-page__preview {
     min-height: 220px; padding: 20px; display: grid; align-content: end; gap: 10px;
@@ -380,7 +438,6 @@
   .tools-page__dotgraph i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
   .tools-page__dotgraph i:nth-child(3n) { background: var(--blue); }
   .tools-page__dotgraph i:nth-child(4n) { background: var(--amber); }
-  .tools-page__pill { justify-self: start; padding: 4px 12px; border-radius: 9999px; background: var(--amber); color: var(--bg); font-weight: 700; }
 
   .tools-page__use-vis, .tools-page__faq { min-height: 120px; }
   .tools-page__use-vis { height: 140px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 16px; display: grid; place-items: center; color: var(--text-muted); }
@@ -451,10 +508,11 @@
   .tools-page a.cmp-btn + a.cmp-btn { margin-left: 12px; }
   .tools-page .cmp-caveat { margin-top: 28px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .tools-page .cmp-pill {
-    display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    display: flex; align-items: center; gap: 10px; font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12px; line-height: 16px; letter-spacing: 1.4px; text-transform: uppercase;
-    color: var(--text); padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px; background: var(--rust);
+    color: var(--text); margin-bottom: 10px;
   }
+  .tools-page .cmp-pill::before { background: var(--rust); }
   .tools-page .cmp-caveat p { font-size: 15px; line-height: 23px; max-width: 46ch; }
   .tools-page .cmp-caveat p + p { margin-top: 8px; }
   .tools-page .cmp-points { display: flex; flex-direction: column; }
@@ -503,9 +561,9 @@
   .tools-page .qz-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
   .tools-page .qz-panel { border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: var(--bg); display: flex; flex-direction: column; min-width: 0; }
   .tools-page .qz-phead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .tools-page .qz-badge { display: inline-flex; align-items: center; padding: 0 12px; font: 600 12px/26px Inter, sans-serif; border-radius: 9999px; }
-  .tools-page .qz-badge.fill { background: var(--blue); color: var(--bg); }
-  .tools-page .qz-badge.ring { border: 1px solid var(--btn-line); color: var(--text); }
+  .tools-page .qz-badge { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font: 600 16px/26px Inter, sans-serif; }
+  .tools-page .qz-badge.fill::before { background: var(--blue); }
+  .tools-page .qz-badge.ring::before { border: 2px solid var(--text-muted); }
   .tools-page .qz-tag { font: 400 12px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
   .tools-page .qz-big { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 4px; }
   .tools-page .qz-big b { font: 600 56px/56px Inter, sans-serif; letter-spacing: -0.5px; color: var(--text); }
@@ -522,7 +580,8 @@
   .tools-page .qz-right { display: flex; align-items: center; gap: 12px; }
   .tools-page .qz-price { font: 400 13px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
   .tools-page .qz-price em { font-style: normal; color: var(--text); }
-  .tools-page .qz-req { font: 400 12px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 1.2px; text-transform: uppercase; color: var(--bg); background: var(--blue); border-radius: 9999px; padding: 0 10px; }
+  .tools-page .qz-req { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text); }
+  .tools-page .qz-req::before { width: 8px; height: 8px; background: var(--blue); }
   .tools-page .qz-sw { appearance: none; border: 1px solid var(--btn-line); background: transparent; color: var(--text); border-radius: 9999px; padding: 0 14px; font: 600 13px/32px Inter, sans-serif; cursor: pointer; transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease); }
   .tools-page .qz-sw:hover { border-color: var(--text); }
   .tools-page .qz-sw:active { transform: scale(0.96); transition-duration: 0.05s; }
@@ -709,9 +768,7 @@
     .tools-page.is-playing .tools-page__log-lines span:nth-child(3) { animation-delay: 1.2s; }
     .tools-page.is-playing .tools-page__dotgraph i { animation: tools-pulse 4.2s var(--ease) infinite; }
     .tools-page.is-playing .tools-page__dotgraph i:nth-child(3n) { animation-duration: 4.9s; }
-    .tools-page__route-pkt { transition: left 1s var(--ease); }
-    .tools-page__route-pkt--go.is-run { transition-duration: 1.8s; }
-    .tools-page__step, .tools-page__step i, .tools-page__badge { transition: color 0.3s var(--ease), background 0.3s var(--ease), opacity 0.4s var(--ease); }
+    .tools-page .dns-step, .tools-page .dns-step i, .tools-page .dns-chip { transition: color 0.3s var(--ease), background 0.3s var(--ease), opacity 0.4s var(--ease); }
     .tools-page.is-playing .tools-page__env { animation: tools-flap 3.6s var(--ease) infinite; }
     .tools-page .tools-page__quote.is-in div { animation: tools-in 0.5s var(--ease) both; }
     .tools-page .tools-page__quote.is-in div:nth-child(2) { animation-delay: 60ms; }
@@ -721,7 +778,7 @@
     .tools-page.is-playing .tools-page__dots circle { animation: tools-pulse 4.4s var(--ease) infinite; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .tools-page__badge, .tools-page__log-lines span, .tools-page__pill, .tools-page__tick.is-on .tools-page__box { opacity: 1; }
+    .tools-page__badge, .tools-page__log-lines span, .tools-page__tick.is-on .tools-page__box { opacity: 1; }
     .tools-page__track { width: auto; flex-wrap: wrap; }
     .tools-page__marquee-fade { -webkit-mask-image: none; mask-image: none; }
   }
@@ -889,35 +946,41 @@
       <p class="tools-page__eyebrow">[ 02 ] DNS</p>
       <h2>Moving DNS can interrupt your email. <span class="tools-page__tone">It doesn't, once the MX records are copied across first.</span></h2>
       <div class="tools-page__split" id="route">
-        <article class="tools-page__panel">
-          <h3>Moving DNS without a plan</h3>
-          <div class="tools-page__route" aria-hidden="true">
-            <div class="tools-page__route-line"></div>
-            <span class="tools-page__route-node" style="left:0"></span>
-            <span class="tools-page__route-node" style="left:50%"></span>
-            <span class="tools-page__route-node" style="left:100%"></span>
-            <span class="tools-page__route-pkt tools-page__route-pkt--stop is-done" data-route="stop"></span>
+        <article class="dns dns--bad">
+          <h3 class="dns-tab">Moving DNS without a plan</h3>
+          <div class="dns-body">
+            <div class="dns-well dns-stage" data-route="stop">
+              <svg viewBox="0 0 560 220" aria-hidden="true"><path class="dns-wire" d="M0 110H204"/><path class="dns-wire dns-wire--cut" d="M356 110C410 110 400 38 462 38"/><path class="dns-wire dns-wire--cut" d="M356 110H462"/><path class="dns-wire dns-wire--cut" d="M356 110C410 110 400 182 462 182"/><rect class="dns-slot" x="466" y="24" width="28" height="28" rx="7"/><rect class="dns-slot" x="466" y="96" width="28" height="28" rx="7"/><rect class="dns-slot" x="466" y="168" width="28" height="28" rx="7"/><g data-mails><rect class="dns-mail dns-a is-stuck" x="166" y="96" width="28" height="28" rx="7"/><rect class="dns-mail dns-b is-stuck" x="132" y="96" width="28" height="28" rx="7"/><rect class="dns-mail dns-c is-stuck" x="98" y="96" width="28" height="28" rx="7"/><rect class="dns-mail dns-a is-stuck" x="64" y="96" width="28" height="28" rx="7"/><rect class="dns-mail dns-b is-stuck" x="30" y="96" width="28" height="28" rx="7"/></g><rect class="dns-slab" x="204" y="34" width="76" height="76" rx="10"/><rect class="dns-slab" x="204" y="110" width="76" height="76" rx="10"/><rect class="dns-slab" x="280" y="34" width="76" height="76" rx="10"/><rect class="dns-slab" x="280" y="110" width="76" height="76" rx="10"/><path class="dns-slab" d="M216 106h128v8H216zM276 46h8v128h-8zM260 90h40v40h-40z"/><circle class="dns-hole" cx="216" cy="46" r="4"/><circle class="dns-hole" cx="344" cy="46" r="4"/><path class="dns-art" d="M262 66h36l26 26v36l-26 26h-36l-26-26V92zM248 85h64v50h-64zM236 92l12-7M324 128l-12 7M262 66v19M298 154v-19"/><path class="dns-art" d="M258 95h44v30h-44zM258 95l44 30M302 95l-44 30"/><text class="dns-micro" x="212" y="178">NO MX</text><text class="dns-micro" x="348" y="178" text-anchor="end">DNS 01</text></svg>
+              <p class="dns-labels"><span>Sender</span><span>DNS</span><span>Inbox</span></p>
+            </div>
+            <div class="dns-lower">
+              <div class="dns-well dns-tray" aria-hidden="true"><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip dns-chip--mx is-on" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+              <ol class="dns-steps">
+                <li class="dns-well dns-step is-on"><i></i>Nameservers switched on the day</li>
+                <li class="dns-well dns-step is-on"><i></i>New DNS has no MX records</li>
+                <li class="dns-well dns-step is-on"><i></i>Mail has nowhere to go</li>
+              </ol>
+            </div>
+            <span class="tools-page__badge tools-page__badge--bad">Email stops</span>
           </div>
-          <p class="tools-page__route-labels"><span>Sender</span><span>DNS</span><span>Inbox</span></p>
-          <p class="tools-page__step tools-page__step--bad is-on"><i></i>Nameservers switched on the day</p>
-          <p class="tools-page__step tools-page__step--bad is-on"><i></i>New DNS has no MX records</p>
-          <p class="tools-page__step tools-page__step--bad is-on"><i></i>Mail has nowhere to go</p>
-          <span class="tools-page__badge tools-page__badge--bad">Email stops</span>
         </article>
-        <article class="tools-page__panel">
-          <h3>With a plan</h3>
-          <div class="tools-page__route" aria-hidden="true">
-            <div class="tools-page__route-line"></div>
-            <span class="tools-page__route-node" style="left:0"></span>
-            <span class="tools-page__route-node" style="left:50%"></span>
-            <span class="tools-page__route-node" style="left:100%"></span>
-            <span class="tools-page__route-pkt tools-page__route-pkt--go is-done" data-route="go"></span>
+        <article class="dns dns--good">
+          <h3 class="dns-tab">With a plan</h3>
+          <div class="dns-body">
+            <div class="dns-well dns-stage" data-route="go">
+              <svg viewBox="0 0 560 220" aria-hidden="true"><path class="dns-wire" d="M0 110H204"/><path class="dns-wire" d="M356 110C410 110 400 38 462 38"/><path class="dns-wire" d="M356 110H462"/><path class="dns-wire" d="M356 110C410 110 400 182 462 182"/><rect class="dns-mail dns-a" data-stack="0-2" x="494" y="24" width="28" height="28" rx="7"/><rect class="dns-mail dns-a" data-stack="0-1" x="480" y="24" width="28" height="28" rx="7"/><rect class="dns-mail dns-a" data-stack="0-0" x="466" y="24" width="28" height="28" rx="7"/><rect class="dns-mail dns-b" data-stack="1-2" x="494" y="96" width="28" height="28" rx="7"/><rect class="dns-mail dns-b" data-stack="1-1" x="480" y="96" width="28" height="28" rx="7"/><rect class="dns-mail dns-b" data-stack="1-0" x="466" y="96" width="28" height="28" rx="7"/><rect class="dns-mail dns-c" data-stack="2-2" x="494" y="168" width="28" height="28" rx="7"/><rect class="dns-mail dns-c" data-stack="2-1" x="480" y="168" width="28" height="28" rx="7"/><rect class="dns-mail dns-c" data-stack="2-0" x="466" y="168" width="28" height="28" rx="7"/><g data-mails></g><rect class="dns-slab" x="204" y="34" width="76" height="76" rx="10"/><rect class="dns-slab" x="204" y="110" width="76" height="76" rx="10"/><rect class="dns-slab" x="280" y="34" width="76" height="76" rx="10"/><rect class="dns-slab" x="280" y="110" width="76" height="76" rx="10"/><path class="dns-slab" d="M216 106h128v8H216zM276 46h8v128h-8zM260 90h40v40h-40z"/><circle class="dns-hole" cx="216" cy="46" r="4"/><circle class="dns-hole" cx="344" cy="46" r="4"/><path class="dns-art" d="M262 66h36l26 26v36l-26 26h-36l-26-26V92zM248 85h64v50h-64zM236 92l12-7M324 128l-12 7M262 66v19M298 154v-19"/><path class="dns-art" d="M258 95h44v30h-44zM258 95l22 17 22-17"/><text class="dns-micro" x="212" y="178">ACTIVE</text><text class="dns-micro" x="348" y="178" text-anchor="end">DNS 01</text></svg>
+              <p class="dns-labels"><span>Sender</span><span>DNS</span><span>Inbox</span></p>
+            </div>
+            <div class="dns-lower">
+              <div class="dns-well dns-tray" aria-hidden="true"><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip dns-chip--mx is-on" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="dns-chip" viewBox="0 0 32 32"><path d="M8 8h16v16H8zM12 3v5M12 24v5M3 12h5M24 12h5M16 3v5M16 24v5M3 16h5M24 16h5M20 3v5M20 24v5M3 20h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2"/><path class="core" d="M12.5 12.5h7v7h-7z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+              <ol class="dns-steps">
+                <li class="dns-well dns-step is-on"><i></i>MX records copied across first</li>
+                <li class="dns-well dns-step is-on"><i></i>Nameservers switched</li>
+                <li class="dns-well dns-step is-on"><i></i>Mail follows the same route</li>
+              </ol>
+            </div>
+            <span class="tools-page__badge tools-page__badge--good">Email keeps flowing</span>
           </div>
-          <p class="tools-page__route-labels"><span>Sender</span><span>DNS</span><span>Inbox</span></p>
-          <p class="tools-page__step tools-page__step--good is-on"><i></i>MX records copied across first</p>
-          <p class="tools-page__step tools-page__step--good is-on"><i></i>Nameservers switched</p>
-          <p class="tools-page__step tools-page__step--good is-on"><i></i>Mail follows the same route</p>
-          <span class="tools-page__badge tools-page__badge--good">Email keeps flowing</span>
         </article>
       </div>
       <div class="tools-page__route-replay">
@@ -1441,39 +1504,87 @@
       quote.classList.add("qz-in");
     }
   }
-  var routeTimers = [];
+  /* DNS diagram. The markup is the finished state, so no-JS and reduced motion still read correctly. */
   var routePlaying = false;
+  var routeFrame = 0;
+  var routeStart = 0;
+  var ROUTE = { steps: [300, 1100, 1900], first: 1300, gap: 420, feed: 1500, out: 1000, count: 9, loop: 8800 };
+  var routeParts = null;
+  function routeSetup(box) {
+    var ns = "http://www.w3.org/2000/svg";
+    var kinds = ["a", "b", "c"];
+    function mails(side, count) {
+      var layer = side.querySelector("[data-mails]");
+      layer.textContent = "";
+      var list = [];
+      for (var i = 0; i < count; i++) {
+        var r = document.createElementNS(ns, "rect");
+        r.setAttribute("class", "dns-mail dns-" + kinds[i % 3]);
+        r.setAttribute("width", 28); r.setAttribute("height", 28); r.setAttribute("rx", 7);
+        layer.appendChild(r);
+        list.push(r);
+      }
+      return list;
+    }
+    var go = box.querySelector("[data-route='go']");
+    var stop = box.querySelector("[data-route='stop']");
+    return {
+      steps: [".dns--bad", ".dns--good"].map(function (c) { return box.querySelectorAll(c + " .dns-step"); }),
+      chips: box.querySelectorAll(".dns-chip--mx"),
+      wires: Array.prototype.slice.call(go.querySelectorAll(".dns-wire"), 1),
+      stack: function (lane, n) { return go.querySelector('[data-stack="' + lane + "-" + n + '"]'); },
+      go: mails(go, ROUTE.count),
+      stop: mails(stop, 5)
+    };
+  }
+  function routePlace(r, x, y, show) {
+    r.setAttribute("x", x - 14);
+    r.setAttribute("y", y - 14);
+    r.style.opacity = show ? 1 : 0;
+  }
+  function routeDraw(t) {
+    var p = routeParts;
+    p.steps.forEach(function (set) {
+      set.forEach(function (step, i) { step.classList.toggle("is-on", t >= ROUTE.steps[i]); });
+    });
+    /* The chip lights on the MX step: first with a plan, second without one. */
+    p.chips[0].classList.toggle("is-on", t >= ROUTE.steps[1]);
+    p.chips[1].classList.toggle("is-on", t >= ROUTE.steps[0]);
+    p.go.forEach(function (r, i) {
+      var lane = i % 3;
+      var age = t - ROUTE.first - i * ROUTE.gap;
+      var out = (age - ROUTE.feed) / ROUTE.out;
+      if (age < 0 || out >= 1) routePlace(r, -20, 110, false);
+      else if (out < 0) routePlace(r, -20 + 300 * (age / ROUTE.feed), 110, true);
+      else {
+        var wire = p.wires[lane];
+        var at = wire.getPointAtLength(wire.getTotalLength() * out);
+        routePlace(r, at.x, at.y, true);
+      }
+      p.stack(lane, Math.floor(i / 3)).style.opacity = out >= 1 ? 1 : 0;
+    });
+    p.stop.forEach(function (r, i) {
+      var age = t - ROUTE.first - i * ROUTE.gap;
+      var end = 180 - i * 34;
+      var x = Math.min(end, -20 + 0.2 * age);
+      routePlace(r, x, 110, age >= 0);
+      r.classList.toggle("is-stuck", x === end);
+    });
+  }
+  function routeTick(now) {
+    if (!routePlaying) return;
+    if (!routeStart) routeStart = now;
+    if (now - routeStart > ROUTE.loop) routeStart = now;
+    routeDraw(now - routeStart);
+    routeFrame = requestAnimationFrame(routeTick);
+  }
   function playRoute() {
     var box = document.getElementById("route");
     if (!box || reduce) return;
-    routeTimers.forEach(clearTimeout);
-    routeTimers = [];
-    box.querySelectorAll(".tools-page__step").forEach(function (step) { step.classList.remove("is-on"); });
-    var stop = box.querySelector("[data-route='stop']");
-    var go = box.querySelector("[data-route='go']");
-    [stop, go].forEach(function (pkt) {
-      pkt.classList.remove("is-done", "is-run");
-      pkt.style.transition = "none";
-      pkt.style.left = "0%";
-    });
-    void stop.offsetWidth;
-    [stop, go].forEach(function (pkt) { pkt.style.transition = ""; });
-    var bad = box.querySelectorAll(".tools-page__step--bad");
-    var good = box.querySelectorAll(".tools-page__step--good");
-    [0, 1, 2].forEach(function (i) {
-      routeTimers.push(setTimeout(function () {
-        bad[i].classList.add("is-on");
-        good[i].classList.add("is-on");
-      }, 400 + i * 1100));
-    });
-    routeTimers.push(setTimeout(function () {
-      stop.style.left = "50%";
-      go.classList.add("is-run");
-      go.style.left = "100%";
-    }, 1500));
-    routeTimers.push(setTimeout(function () {
-      if (routePlaying) playRoute();
-    }, 4800));
+    if (!routeParts) routeParts = routeSetup(box);
+    cancelAnimationFrame(routeFrame);
+    routeStart = 0;
+    routeFrame = requestAnimationFrame(routeTick);
   }
   var replay = document.getElementById("route-replay");
   if (replay) replay.addEventListener("click", function () {
@@ -1490,10 +1601,9 @@
           return;
         }
         routePlaying = false;
-        routeTimers.forEach(clearTimeout);
-        routeTimers = [];
+        cancelAnimationFrame(routeFrame);
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.2 });
     var routeBox = document.getElementById("route");
     if (routeBox) routeSeen.observe(routeBox);
   }

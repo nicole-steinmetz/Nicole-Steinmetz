@@ -825,7 +825,8 @@
   line-height: var(--lh-compact);
 }
 
-.profiles__copy .pill { white-space: normal; }
+.profiles__copy .pill { white-space: nowrap; }
+.profiles__copy .pill--cta { margin-top: 0; }
 
 /* Worth knowing — nicole-platform-profiles_2.html .caveat */
 .profiles__note {

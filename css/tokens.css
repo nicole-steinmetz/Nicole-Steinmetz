@@ -95,6 +95,8 @@
   --contact-btn-w:      calc(var(--contact-btn-h) * 358 / 100);
   --contact-btn-circle: calc(var(--contact-btn-h) * 0.55);
   --contact-btn-label:  calc(var(--contact-btn-h) * 0.3);
+  --cta-cap:            calc(var(--contact-btn-h) * 0.5);
+  --cta-end:            calc(var(--contact-btn-h) * 1.26);
 
   /* ---- MOTION ---------------------------------------------- */
   --ease:      cubic-bezier(.2, .6, .2, 1);
@@ -329,6 +331,10 @@
   --faq-section:        56px;
   --faq-search-h:       64px;
   --faq-go-h:           48px;
+  --faq-go-pad:         28px;
+  --faq-go-pad-sm:      22px;
+  --faq-search-go-slot: 228px;
+  --faq-search-go-slot-sm: 208px;
   --faq-icon:           34px;
   --faq-tap:            44px;
   --faq-card-min:       260px;

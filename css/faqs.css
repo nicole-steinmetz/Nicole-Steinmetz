@@ -94,7 +94,7 @@ html:has(body.page-faqs) { scroll-padding-top: var(--s-5); }
 .faq-search__field input {
   width: 100%;
   height: var(--faq-search-h);
-  padding: 0 170px 0 var(--faq-gap);
+  padding: 0 var(--faq-search-go-slot) 0 var(--faq-gap);
   border: 1px solid var(--faq-line);
   border-radius: var(--r-pill);
   background: var(--paper);
@@ -121,31 +121,39 @@ html:has(body.page-faqs) { scroll-padding-top: var(--s-5); }
 }
 
 .faq-search__go {
+  --btn-bg: var(--faq-orange);
+  --cta-h: var(--faq-go-h);
   position: absolute;
   top: 50%;
   right: var(--s-2);
   z-index: 3;
   height: var(--faq-go-h);
-  padding: 0 var(--faq-gap);
+  padding: 0;
   border: 0;
-  border-radius: var(--r-pill);
-  background: var(--faq-orange);
+  background: transparent;
   color: var(--faq-ink);
   font: inherit;
-  font-size: var(--fs-faq-meta);
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
   translate: 0 -50%;
   cursor: pointer;
-  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+  transition: transform var(--dur-base) var(--ease),
+              color var(--dur-fast) var(--ease);
 }
 
-.faq-search__go:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px var(--faq-orange-shadow);
-}
+.faq-search__go .btn-label-zone { padding-inline: var(--faq-go-pad); }
+.faq-search__go .btn-icon-circle { color: var(--faq-orange); }
+.faq-search__go:hover,
+.faq-search__go:active { background: transparent; }
+.faq-search__go:hover { transform: translateY(-1px); }
+.faq-search__go:hover::before,
+.faq-search__go:active::before { background: var(--rust); }
+.faq-search__go:hover,
+.faq-search__go:active { color: var(--on-dark); }
+.faq-search__go:hover .btn-icon-circle,
+.faq-search__go:active .btn-icon-circle { color: var(--rust); }
 
 .faq-chips {
   display: flex;
@@ -552,15 +560,16 @@ html:has(body.page-faqs) { scroll-padding-top: var(--s-5); }
 
   .faq-search__field input {
     height: var(--faq-section);
-    padding: 0 118px 0 var(--s-5);
+    padding: 0 var(--faq-search-go-slot-sm) 0 var(--s-5);
     font-size: 15px;
   }
 
   .faq-search__go {
+    --cta-h: var(--gutter-md);
     height: var(--gutter-md);
-    padding: 0 var(--s-4);
-    font-size: var(--fs-faq-kicker);
   }
+
+  .faq-search__go .btn-label-zone { padding-inline: var(--faq-go-pad-sm); }
 
   .faq-details summary { padding: 18px 96px 18px var(--s-4); }
 

@@ -221,22 +221,7 @@ a { color: inherit; text-decoration: none; }
 .nav { position: relative; }
 .nav__list { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
 
-.nav__toggle {
-  display: none;
-  place-items: center;
-  width: var(--s-7);
-  height: var(--s-7);
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-}
-.nav__toggle svg { width: var(--s-5); height: var(--s-5); }
-.nav__icon--close { display: none; }
-.nav.is-open .nav__icon--open { display: none; }
-.nav.is-open .nav__icon--close { display: block; }
+/* The phone hamburger and the FAQs menu are in nav-menu.css. */
 
 /* ============================================================
    HERO — media 1440×703 at y=0; copy block starts y=679
@@ -1769,27 +1754,7 @@ body:has(.process) .site-footer { margin-top: 0; }
   :root { --gutter: var(--gutter-sm); }
 
   .site-header__inner { flex-direction: column; align-items: flex-start; gap: var(--s-4); }
-  .js .site-header__inner:has(.nav__toggle) {
-    flex-direction: row;
-    align-items: center;
-  }
   .site-header__logo img { width: 128px; }
-  .js .nav__toggle { display: grid; }
-  .js .nav:has(.nav__toggle) .nav__list { display: none; }
-  .js .nav.is-open .nav__list {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    position: absolute;
-    top: calc(100% + var(--s-3));
-    right: 0;
-    z-index: 2;
-    gap: var(--s-3);
-    margin: 0;
-    padding: var(--s-3);
-    background: var(--paper);
-    border-radius: var(--r-card);
-  }
 
   /* Phone banners share one ratio. The header is a single row.
      The still sits left of centre, so the crop follows her;

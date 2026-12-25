@@ -46,6 +46,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=Inter:wght@400;600;700&amp;display=optional" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=Inter:wght@400;600;700&amp;display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/css/tokens.css?v=glass-1">
+<link rel="stylesheet" href="/css/nav-menu.css?v=glass-1">
 <style>
   .tools-page {
     --bg: #101010;
@@ -799,7 +801,15 @@
     <nav class="nav" aria-label="Primary">
       <ul class="nav__list">
         <li><a class="pill pill--amber" href="/pricing/">Pricing</a></li>
-        <li><a class="pill pill--blue" href="/faqs/">FAQs</a></li>
+        <li class="nav__item--menu">
+          <a class="pill pill--blue" href="/faqs/">FAQs<svg class="nav__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <ul class="nav__menu" id="faqs-menu">
+            <li class="nav__menu-all"><a class="nav__card" href="/faqs/"><img class="nav__thumb" src="/assets/img/nav-faqs.webp" alt="" width="192" height="192" loading="lazy" decoding="async">All FAQs</a></li>
+            <li><a class="nav__card" href="/tools/" aria-current="page"><img class="nav__thumb" src="/assets/img/nav-tools.webp" alt="" width="192" height="192" decoding="async">Tools</a></li>
+            <li><a class="nav__card" href="/pricing/"><img class="nav__thumb" src="/assets/img/nav-platforms.webp" alt="" width="192" height="192" decoding="async">Compare platforms</a></li>
+            <li><a class="nav__card" href="/process/"><img class="nav__thumb" src="/assets/img/nav-process.webp" alt="" width="192" height="192" decoding="async">Design Process</a></li>
+          </ul>
+        </li>
         <li>
           <a class="pill pill--rust pill--contact" href="/contact/">
             <span class="btn-label-zone">Contact us</span>
@@ -1376,6 +1386,8 @@
 </footer>
 
 <script src="/js/site-config.js" defer></script>
+<script src="/js/nav.js?v=nav-menu-1" defer></script>
+<script src="/js/nav-menu.js?v=1" defer></script>
 <script src="/js/faq-widget.js?v=faq-ask" defer></script>
 <script>
 (function () {

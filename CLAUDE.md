@@ -29,6 +29,7 @@ css/tokens.css                 design tokens — the only place colours, type an
 css/styles.css                 shared + home
 css/pricing.css                pricing page only
 css/faqs.css                   FAQ page only
+css/nav-menu.css               cards under FAQs in the header + phone hamburger — every page, including /tools/
 js/                            vanilla JS — Tools, Quote and Project cards, hero title, Trusted By marquee, platform profiles, Squarespace + Shopify + Cloudflare + Netlify + Vercel quoters, quote send, FAQ search
 functions/api/quote.js         Pages Function — emails a quote summary
 functions/api/faq-view.js      Pages Function — counts an opened FAQ

@@ -96,6 +96,26 @@
   --contact-btn-circle: calc(var(--contact-btn-h) * 0.55);
   --contact-btn-label:  calc(var(--contact-btn-h) * 0.3);
 
+  /* ---- NAV MENU --------------------------------------------
+     Cards under FAQs. Not in Figma. The width runs from the
+     left of the FAQs pill to the right of Contact Us.         */
+  --nav-menu-w:     296px;
+  --nav-thumb:      64px;
+  --nav-menu-grace: 120ms; /* stays open if the pointer slips off */
+
+  /* Glass for that menu, light so it works over the bright hero
+     art and the black Tools page. 50% white is the floor: below
+     it, --ink-focus text drops under 4.5:1 on black.           */
+  --glass:          rgb(255 255 255 / .5);
+  --glass-hover:    rgb(255 255 255 / .74);
+  --glass-solid:    rgb(255 255 255 / .92); /* no blur support */
+  --glass-inner:    rgb(255 255 255 / .34); /* card on a glass panel */
+  --glass-inner-hover: rgb(255 255 255 / .6);
+  --glass-filter:   blur(20px) saturate(1.7);
+  --glass-sheen:    linear-gradient(135deg, rgb(255 255 255 / .5) 0%, rgb(255 255 255 / 0) 42%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / .28) 100%);
+  --glass-edge:     inset 0 0 0 1px rgb(255 255 255 / .5), inset 0 1px 0 rgb(255 255 255 / .85);
+  --glass-shadow:   0 10px 30px rgb(14 14 16 / .16);
+
   /* ---- MOTION ---------------------------------------------- */
   --ease:      cubic-bezier(.2, .6, .2, 1);
   --ease-emph: cubic-bezier(.16, 1, .3, 1);

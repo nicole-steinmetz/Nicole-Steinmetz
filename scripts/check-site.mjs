@@ -134,8 +134,6 @@ if (raw) {
     }
   });
 
-  const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/);
-  if (nav && nav[0].includes('href="/tools/"')) fail("/tools/ nav still links to /tools/");
   const footer = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/);
   if (footer && footer[0].includes('href="/tools/"')) fail("/tools/ footer still links to /tools/");
 }
@@ -152,9 +150,13 @@ const home = existsSync(join(root, "index.html")) ? read("index.html") : "";
 if (!home.includes('class="how__tools-arrow" href="/tools/"')) {
   fail("home tools card arrow does not link to /tools/");
 }
-const homeNav = home.match(/<nav class="nav"[\s\S]*?<\/nav>/);
-if (homeNav && homeNav[0].includes('href="/tools/"')) {
-  fail("home nav still links to /tools/");
+// Tools, Compare platforms and Design Process live in the FAQs menu on every page.
+for (const file of sourceFiles(root).filter((path) => path.endsWith(".html"))) {
+  const page = readFileSync(file, "utf8");
+  const menu = page.match(/<ul class="nav__menu"[\s\S]*?<\/ul>/);
+  for (const href of ["/tools/", "/pricing/", "/process/"]) {
+    if (!menu || !menu[0].includes(`href="${href}"`)) fail(`${file} FAQs menu does not link to ${href}`);
+  }
 }
 
 const oldQuoteWording = [

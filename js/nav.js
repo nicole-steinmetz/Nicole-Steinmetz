@@ -45,7 +45,8 @@
   });
 
   list.addEventListener("click", function (event) {
-    if (event.target.closest("a")) setOpen(false);
+    /* FAQs expands in place on phones: nav-menu.js cancels that click. */
+    if (event.target.closest("a") && !event.defaultPrevented) setOpen(false);
   });
 
   window.addEventListener("resize", function () {

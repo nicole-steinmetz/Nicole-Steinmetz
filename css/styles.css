@@ -112,42 +112,76 @@ a { color: inherit; text-decoration: none; }
 .pill--rust:hover .pill__icon path,
 .pill--rust:active .pill__icon path { fill: var(--blue); }
 
-/* Contact Us — one path for the pill, the waist and the blob.
+/* Shared CTA silhouette — left cap, stretchable middle, waist and blob.
    The mask sits on ::before so :focus-visible is not clipped.
    Label and icon are centred by flex and grid, not offsets. */
-.pill--contact {
-  --contact-mask: url("/assets/svg/contact-pill-mask.svg");
+.pill--contact,
+.pill--cta {
+  --cta-h: var(--contact-btn-h);
+  --cta-cap-w: calc(var(--cta-h) * 0.5);
+  --cta-end-w: calc(var(--cta-h) * 1.26);
+  --cta-circle: calc(var(--cta-h) * 0.55);
+  --cta-label: calc(var(--cta-h) * 0.3);
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  width: var(--contact-btn-w);
-  height: var(--contact-btn-h);
-  aspect-ratio: var(--contact-btn-ratio);
+  height: var(--cta-h);
   padding: 0;
   gap: 0;
+  border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--on-dark);
-  font-size: var(--contact-btn-label);
+  font-size: var(--cta-label);
   letter-spacing: 0.01em;
   line-height: 1;
+  white-space: nowrap;
 }
+.pill--contact {
+  width: var(--contact-btn-w);
+  aspect-ratio: var(--contact-btn-ratio);
+}
+.pill--cta { width: max-content; max-width: 100%; }
 .pill--rust.pill--contact,
 .pill--rust.pill--contact:hover,
-.pill--rust.pill--contact:active { background: transparent; }
-.pill--contact::before {
+.pill--rust.pill--contact:active,
+.pill--rust.pill--cta,
+.pill--rust.pill--cta:hover,
+.pill--rust.pill--cta:active { background: transparent; }
+.pill--contact::before,
+.pill--cta::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--btn-bg);
-  -webkit-mask: var(--contact-mask) center / 100% 100% no-repeat;
-  mask: var(--contact-mask) center / 100% 100% no-repeat;
+  -webkit-mask-image:
+    url("/assets/svg/cta-pill-left.svg"),
+    url("/assets/svg/cta-pill-right.svg"),
+    linear-gradient(#fff, #fff);
+  -webkit-mask-position: left center, right center, calc(var(--cta-cap-w) - 1px) center;
+  -webkit-mask-size:
+    var(--cta-cap-w) 100%,
+    var(--cta-end-w) 100%,
+    calc(100% - var(--cta-cap-w) - var(--cta-end-w) + 2px) 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image:
+    url("/assets/svg/cta-pill-left.svg"),
+    url("/assets/svg/cta-pill-right.svg"),
+    linear-gradient(#fff, #fff);
+  mask-position: left center, right center, calc(var(--cta-cap-w) - 1px) center;
+  mask-size:
+    var(--cta-cap-w) 100%,
+    var(--cta-end-w) 100%,
+    calc(100% - var(--cta-cap-w) - var(--cta-end-w) + 2px) 100%;
+  mask-repeat: no-repeat;
 }
 .pill--rust.pill--contact:hover::before,
-.pill--rust.pill--contact:active::before { background: var(--blue); }
+.pill--rust.pill--contact:active::before,
+.pill--rust.pill--cta:hover::before,
+.pill--rust.pill--cta:active::before { background: var(--blue); }
 .btn-label-zone {
   flex: 1;
   min-width: 0;
@@ -155,19 +189,19 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: center;
   height: 100%;
-  padding-inline: calc(var(--contact-btn-h) * 0.28);
+  padding-inline: calc(var(--cta-h, var(--contact-btn-h)) * 0.28);
   line-height: 1;
 }
 .btn-icon-zone {
   flex-shrink: 0;
-  width: var(--contact-btn-h);
-  height: var(--contact-btn-h);
+  width: var(--cta-h, var(--contact-btn-h));
+  height: var(--cta-h, var(--contact-btn-h));
   display: grid;
   place-items: center;
 }
 .btn-icon-circle {
-  width: var(--contact-btn-circle);
-  height: var(--contact-btn-circle);
+  width: var(--cta-circle, var(--contact-btn-circle));
+  height: var(--cta-circle, var(--contact-btn-circle));
   border-radius: 50%;
   background: var(--on-dark);
   color: var(--btn-bg);
@@ -175,7 +209,9 @@ a { color: inherit; text-decoration: none; }
   place-items: center;
 }
 .pill--contact:hover .btn-icon-circle,
-.pill--contact:active .btn-icon-circle { color: var(--blue); }
+.pill--contact:active .btn-icon-circle,
+.pill--cta:hover .btn-icon-circle,
+.pill--cta:active .btn-icon-circle { color: var(--blue); }
 .btn-arrow {
   width: 50%;
   height: 50%;

@@ -1,0 +1,210 @@
+/* ============================================================
+   NAV MENU — the cards under FAQs, and the phone hamburger
+   Not in Figma. Layout reference sent by Nic, 24 Dec 2026:
+   one card per link, thumbnail left, label right.
+   Its own file because /tools/ does not load styles.css.
+   Needs tokens.css. Behaviour CSS cannot do is in js/nav-menu.js;
+   the hamburger button is added by js/nav.js.
+   ============================================================ */
+
+.nav__item--menu { position: relative; }
+
+/* The top padding bridges the gap, so the pointer can travel
+   from the pill to the cards without the menu closing. */
+.nav__menu {
+  position: absolute;
+  top: 100%;
+  left: var(--nav-menu-shift, 0px);
+  z-index: 3;
+  display: grid;
+  gap: var(--s-1);
+  width: var(--nav-menu-w);
+  margin: 0;
+  padding: var(--s-3) 0 0;
+  list-style: none;
+  /* The cards fade, not the list: opacity on a parent switches
+     off the blur behind them until the fade ends. */
+  --nav-menu-on: 0;
+  --nav-menu-wait: var(--nav-menu-grace);
+  visibility: hidden;
+  transform: translateY(calc(var(--s-2) * -1));
+  transition: transform var(--dur-fast) var(--ease) var(--nav-menu-grace),
+              visibility 0s linear calc(var(--dur-fast) + var(--nav-menu-grace));
+}
+
+.nav__menu a.nav__card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-1);
+  border-radius: var(--r-card);
+  background: var(--glass-sheen), var(--glass);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  opacity: var(--nav-menu-on);
+  color: var(--ink-focus);
+  font-size: var(--fs-ui);
+  font-weight: 400;
+  line-height: var(--lh-compact);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease),
+              opacity var(--dur-fast) var(--ease) var(--nav-menu-wait);
+}
+.nav__menu a.nav__card:hover,
+.nav__menu a.nav__card:focus-visible {
+  background-color: var(--glass-hover);
+}
+.nav__menu a.nav__card:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: -3px;
+  border-radius: var(--r-card);
+}
+.nav__menu a.nav__card[aria-current="page"] { font-weight: 700; }
+
+.nav__menu .nav__thumb {
+  flex: none;
+  width: var(--nav-thumb);
+  height: var(--nav-thumb);
+  border-radius: calc(var(--r-card) - var(--s-1));
+  object-fit: cover;
+}
+
+/* Phone only: the arrow on the FAQs pill and the All FAQs card. */
+.nav .nav__chevron,
+.nav__menu .nav__menu-all { display: none; }
+
+/* ---- OPEN ---------------------------------------------------
+   Three separate rules: a browser that does not know :has()
+   drops only its own rule, not the hover one. */
+@media (hover: hover) {
+  .nav__item--menu:hover > .nav__menu {
+    --nav-menu-on: 1; --nav-menu-wait: 0s; visibility: visible; transform: none; transition-delay: 0s;
+  }
+}
+.nav__item--menu:has(:focus-visible) > .nav__menu {
+  --nav-menu-on: 1; --nav-menu-wait: 0s; visibility: visible; transform: none; transition-delay: 0s;
+}
+.nav__item--menu.is-open > .nav__menu {
+  --nav-menu-on: 1; --nav-menu-wait: 0s; visibility: visible; transform: none; transition-delay: 0s;
+}
+/* Escape closes it even while the pointer or focus is still there. */
+.nav__item--menu.is-dismissed > .nav__menu {
+  --nav-menu-on: 0; visibility: hidden;
+}
+
+/* ---- HAMBURGER ---------------------------------------------- */
+.nav__toggle {
+  display: none;
+  place-items: center;
+  width: var(--s-7);
+  height: var(--s-7);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.nav__toggle svg { width: var(--s-5); height: var(--s-5); }
+.nav .nav__icon--close { display: none; } /* outranks .tools-page svg */
+.nav.is-open .nav__icon--open { display: none; }
+.nav.is-open .nav__icon--close { display: block; }
+/* styles.css has this too, but /tools/ does not load it. */
+.nav__toggle .visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---- PHONE --------------------------------------------------
+   Nic, 24 Dec 2026: buttons left-aligned; FAQs expands in place
+   with an arrow, so the first card is All FAQs.
+   No mobile frame: review. */
+@media (max-width: 640px) {
+  .js .site-header__inner:has(.nav__toggle) {
+    flex-direction: row;
+    align-items: center;
+  }
+  .js .nav__toggle { display: grid; }
+  .js .nav:has(.nav__toggle) .nav__list { display: none; }
+  .js .nav.is-open .nav__list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    position: absolute;
+    top: calc(100% + var(--s-3));
+    right: 0;
+    z-index: 2;
+    gap: var(--s-3);
+    width: calc(100vw - var(--gutter-sm) * 2);
+    margin: 0;
+    padding: var(--s-4);
+    overflow: hidden;
+    border-radius: var(--r-card);
+    box-shadow: var(--glass-shadow);
+  }
+  /* The blur fades out near its own edge, which left page text
+     sharp there. It runs past the panel and is clipped instead. */
+  .js .nav.is-open .nav__list::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--s-8) * -1);
+    z-index: -2;
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+  .js .nav.is-open .nav__list::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--glass-sheen), var(--glass);
+    box-shadow: var(--glass-edge);
+  }
+
+  .nav:has(.nav__toggle) .nav__chevron {
+    display: block;
+    flex: none;
+    width: var(--s-4);
+    height: var(--s-4);
+    transition: transform var(--dur-base) var(--ease);
+  }
+  .nav:has(.nav__toggle) .nav__item--menu.is-open .nav__chevron { transform: rotate(180deg); }
+
+  /* A tap leaves :hover stuck on, which would leave FAQs amber. */
+  @media (hover: none) {
+    .nav:has(.nav__toggle) .nav__item--menu > a.pill--blue:hover { background: var(--blue); }
+  }
+
+  .nav:has(.nav__toggle) .nav__item--menu > .nav__menu {
+    display: none;
+    position: static;
+    width: 100%;
+    --nav-menu-on: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .nav:has(.nav__toggle) .nav__item--menu.is-open > .nav__menu { display: grid; }
+  .nav:has(.nav__toggle) .nav__menu .nav__menu-all { display: block; }
+  /* The panel is already the glass, so its cards only lift off it. */
+  .nav:has(.nav__toggle) .nav__menu a.nav__card {
+    background: var(--glass-inner);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--glass-edge);
+  }
+  .nav:has(.nav__toggle) .nav__menu a.nav__card:hover,
+  .nav:has(.nav__toggle) .nav__menu a.nav__card:focus-visible { background: var(--glass-inner-hover); }
+}
+
+/* ---- NO GLASS ----------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { --glass: var(--glass-solid); --glass-hover: var(--paper); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav { --glass: var(--glass-solid); --glass-hover: var(--paper); }
+}

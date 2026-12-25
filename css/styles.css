@@ -1839,7 +1839,7 @@ body:has(.process) .site-footer { margin-top: 0; }
     min-height: calc(var(--fs-h1) * var(--lh-tight) * var(--hero-title-lines-sm));
   }
   .hero__lede { margin-top: var(--s-5); }
-  .hero__cta { margin-top: var(--s-6); white-space: normal; }
+  .hero__cta { margin-top: var(--s-6); }
 
   .pillars { grid-template-columns: 1fr; gap: var(--s-7); }
   .pillar:last-child { grid-column: auto; }

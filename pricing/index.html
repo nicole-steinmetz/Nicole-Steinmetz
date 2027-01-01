@@ -25,7 +25,7 @@
 
 <link rel="stylesheet" href="/css/tokens.css?v=nav-menu-2">
 <link rel="stylesheet" href="/css/styles.css?v=nav-menu-2">
-<link rel="stylesheet" href="/css/nav-menu.css?v=nav-menu-2">
+<link rel="stylesheet" href="/css/nav-menu.css?v=nav-menu-3">
 <link rel="stylesheet" href="/css/pricing.css?v=pricing-video">
 <script>document.documentElement.classList.add('js');</script>
 
@@ -43,7 +43,15 @@
 
     <nav class="nav" aria-label="Primary">
       <ul class="nav__list">
-        <li><a class="pill pill--amber" href="/pricing/" aria-current="page">Pricing</a></li>
+        <li class="nav__item--menu">
+          <a class="pill pill--amber" href="/pricing/" aria-current="page">Pricing<svg class="nav__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <ul class="nav__menu" id="pricing-menu">
+            <li><a class="nav__card" href="/pricing/" aria-current="page"><img class="nav__thumb" src="/assets/img/nav-platforms.webp" alt="" width="192" height="192" decoding="async">Compare Platforms</a></li>
+            <li><a class="nav__card" href="/pricing/cloudflare/"><img class="nav__thumb" src="/assets/img/nav-cloudflare.webp" alt="" width="192" height="192" decoding="async">Cloudflare</a></li>
+            <li><a class="nav__card" href="/pricing/shopify/"><img class="nav__thumb" src="/assets/img/nav-shopify.webp" alt="" width="192" height="192" decoding="async">Shopify</a></li>
+            <li><a class="nav__card" href="/pricing/squarespace/"><img class="nav__thumb" src="/assets/img/nav-squarespace.webp" alt="" width="192" height="192" decoding="async">Squarespace</a></li>
+          </ul>
+        </li>
         <li class="nav__item--menu">
           <a class="pill pill--blue" href="/faqs/">FAQs<svg class="nav__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <ul class="nav__menu" id="faqs-menu">
@@ -472,7 +480,7 @@
 })();
 </script>
 <script src="/js/nav.js?v=nav-menu-1" defer></script>
-<script src="/js/nav-menu.js?v=1" defer></script>
+<script src="/js/nav-menu.js?v=2" defer></script>
 <script src="/js/faq-widget.js?v=faq-ask" defer></script>
 </body>
 </html>

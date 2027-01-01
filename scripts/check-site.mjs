@@ -150,12 +150,16 @@ const home = existsSync(join(root, "index.html")) ? read("index.html") : "";
 if (!home.includes('class="how__tools-arrow" href="/tools/"')) {
   fail("home tools card arrow does not link to /tools/");
 }
-// Tools, Compare platforms and Design Process live in the FAQs menu on every page.
+// Pricing and FAQs each open a card menu on every page.
 for (const file of sourceFiles(root).filter((path) => path.endsWith(".html"))) {
   const page = readFileSync(file, "utf8");
-  const menu = page.match(/<ul class="nav__menu"[\s\S]*?<\/ul>/);
+  const pricing = page.match(/<ul class="nav__menu" id="pricing-menu"[\s\S]*?<\/ul>/);
+  for (const href of ["/pricing/", "/pricing/cloudflare/", "/pricing/shopify/", "/pricing/squarespace/"]) {
+    if (!pricing || !pricing[0].includes(`href="${href}"`)) fail(`${file} Pricing menu does not link to ${href}`);
+  }
+  const faqs = page.match(/<ul class="nav__menu" id="faqs-menu"[\s\S]*?<\/ul>/);
   for (const href of ["/tools/", "/pricing/", "/process/"]) {
-    if (!menu || !menu[0].includes(`href="${href}"`)) fail(`${file} FAQs menu does not link to ${href}`);
+    if (!faqs || !faqs[0].includes(`href="${href}"`)) fail(`${file} FAQs menu does not link to ${href}`);
   }
 }
 

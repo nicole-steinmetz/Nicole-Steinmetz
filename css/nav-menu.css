@@ -1,5 +1,5 @@
 /* ============================================================
-   NAV MENU — the cards under FAQs, and the phone hamburger
+   NAV MENU — the cards under Pricing and FAQs, and the phone hamburger
    Not in Figma. Layout reference sent by Nic, 24 Dec 2026:
    one card per link, thumbnail left, label right.
    Its own file because /tools/ does not load styles.css.
@@ -70,7 +70,7 @@
   object-fit: cover;
 }
 
-/* Phone only: the arrow on the FAQs pill and the All FAQs card. */
+/* Phone only: the arrow on the Pricing and FAQs pills, and the All FAQs card. */
 .nav .nav__chevron,
 .nav__menu .nav__menu-all { display: none; }
 
@@ -121,8 +121,8 @@
 }
 
 /* ---- PHONE --------------------------------------------------
-   Nic, 24 Dec 2026: buttons left-aligned; FAQs expands in place
-   with an arrow, so the first card is All FAQs.
+   Nic, 24 Dec 2026: buttons left-aligned; Pricing and FAQs expand
+   in place with an arrow. FAQs starts with All FAQs.
    No mobile frame: review. */
 @media (max-width: 640px) {
   .js .site-header__inner:has(.nav__toggle) {
@@ -178,9 +178,10 @@
   }
   .nav:has(.nav__toggle) .nav__item--menu.is-open .nav__chevron { transform: rotate(180deg); }
 
-  /* A tap leaves :hover stuck on, which would leave FAQs amber. */
+  /* A tap leaves :hover stuck on, which would recolour the pill. */
   @media (hover: none) {
     .nav:has(.nav__toggle) .nav__item--menu > a.pill--blue:hover { background: var(--blue); }
+    .nav:has(.nav__toggle) .nav__item--menu > a.pill--amber:hover { background: var(--amber); }
   }
 
   .nav:has(.nav__toggle) .nav__item--menu > .nav__menu {

@@ -100,8 +100,8 @@
   --contact-btn-label:  calc(var(--contact-btn-h) * 0.3);
 
   /* ---- NAV MENU --------------------------------------------
-     Cards under FAQs. Not in Figma. The width runs from the
-     left of the FAQs pill to the right of Contact Us.         */
+     Cards under Pricing and FAQs. Not in Figma. The width runs
+     from the left of the FAQs pill to the right of Contact Us. */
   --nav-menu-w:     296px;
   --nav-thumb:      64px;
   --nav-menu-grace: 120ms; /* stays open if the pointer slips off */

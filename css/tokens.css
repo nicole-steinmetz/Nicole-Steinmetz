@@ -19,6 +19,7 @@
   --amber-press: #D18F00;   /* derived                          */
   --blue:        #6A96C7;   /* FAQS pill                        */
   --blue-press:  #5A81AE;   /* derived                          */
+  --sound-bg:    #6996C7;   /* hero Sound off / Sound on        */
 
   /* ---- INK ------------------------------------------------- */
   --ink:         #505050;   /* body, section headings, cards    */
@@ -69,6 +70,16 @@
   /* Phone banners share the home hero. Desktop stays on each
      Figma frame; this is only the stacked-header crop. */
   --banner-ratio-sm: 4 / 5;
+  --hero-ratio-sm: 480 / 854; /* phone home clip, nicole_steinmetz_web_design.mp4 */
+  --footer-pad-sm: 460px; /* phone footer: keep links on the brown field above the plants */
+
+  /* Glass for the phone menu, light so the hero still reads through. */
+  --glass:          rgb(255 255 255 / .5);
+  --glass-solid:    rgb(255 255 255 / .92); /* no blur support */
+  --glass-filter:   blur(20px) saturate(1.7);
+  --glass-sheen:    linear-gradient(135deg, rgb(255 255 255 / .5) 0%, rgb(255 255 255 / 0) 42%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / .28) 100%);
+  --glass-edge:     inset 0 0 0 1px rgb(255 255 255 / .5), inset 0 1px 0 rgb(255 255 255 / .85);
+  --glass-shadow:   0 10px 30px rgb(14 14 16 / .16);
 
   /* ---- SPACING (8px rhythm) -------------------------------- */
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;

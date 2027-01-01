@@ -279,7 +279,7 @@ a { color: inherit; text-decoration: none; }
   padding: var(--s-2) var(--s-4);
   border: 0;
   border-radius: var(--r-pill);
-  background: var(--ink-focus);
+  background: var(--sound-bg);
   color: var(--on-dark);
   font: inherit;
   font-size: var(--fs-eyebrow);
@@ -1640,6 +1640,7 @@ body:has(.process) .site-footer { margin-top: 0; }
   overflow: hidden;
 }
 .site-footer__bg { position: absolute; inset: 0; z-index: -1; }
+.site-footer__bg picture,
 .site-footer__bg img,
 .site-footer__bg video { width: 100%; height: 100%; object-fit: cover; }
 
@@ -1774,7 +1775,14 @@ body:has(.process) .site-footer { margin-top: 0; }
     align-items: center;
   }
   .site-header__logo img { width: 128px; }
-  .js .nav__toggle { display: grid; }
+  .js .nav__toggle {
+    display: grid;
+    color: var(--ink-focus);
+    background: var(--glass-sheen), var(--glass);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+  }
   .js .nav:has(.nav__toggle) .nav__list { display: none; }
   .js .nav.is-open .nav__list {
     display: flex;
@@ -1787,16 +1795,39 @@ body:has(.process) .site-footer { margin-top: 0; }
     gap: var(--s-3);
     margin: 0;
     padding: var(--s-3);
-    background: var(--paper);
+    overflow: hidden;
+    isolation: isolate;
     border-radius: var(--r-card);
+    box-shadow: var(--glass-shadow);
+  }
+  /* The blur fades out near its own edge. It runs past the
+     panel and is clipped so the frost stays even. */
+  .js .nav.is-open .nav__list::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--s-8) * -1);
+    z-index: -2;
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+  .js .nav.is-open .nav__list::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--glass-sheen), var(--glass);
+    box-shadow: var(--glass-edge);
   }
 
-  /* Phone banners share one ratio. The header is a single row.
-     The still sits left of centre, so the crop follows her;
-     the clip keeps the existing 62% window. */
+  /* Phone home hero uses the portrait clip and its matching still.
+     Other banners keep the shared 4/5 crop. The desktop fade is
+     36% of a short landscape frame; on this taller portrait that
+     wash covers the table, so the phone fade stays shorter. */
   .hero__media img,
-  .hero__media video { aspect-ratio: var(--banner-ratio-sm); object-position: 62% center; }
-  .hero__media img { object-position: 28% center; }
+  .hero__media video { aspect-ratio: var(--hero-ratio-sm); object-position: center; }
+  .hero__media::after { height: 22%; }
+  .hero__sound { bottom: var(--s-5); }
   .hero__copy { margin-top: var(--s-6); padding-bottom: 64px; }
   .hero__title {
     margin-top: var(--s-5);
@@ -1852,7 +1883,23 @@ body:has(.process) .site-footer { margin-top: 0; }
     padding-inline-end: var(--s-7);
   }
 
-  .site-footer { margin-top: 64px; padding-block: 56px 0; }
-  .site-footer__inner { grid-template-columns: 1fr; gap: var(--s-7); }
-  .site-footer__base { margin-top: 56px; }
+  .site-footer { margin-top: 64px; padding-block: 56px var(--footer-pad-sm); }
+  .site-footer__bg img { object-position: center bottom; }
+  .site-footer__video { display: none; }
+  /* Logo and the rights line stay full width. The link groups
+     sit in two columns underneath. */
+  .site-footer__inner { grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-5); }
+  .site-footer__brand { grid-column: 1 / -1; }
+  .site-footer__base {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 56px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: var(--glass-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: var(--glass-solid); }
 }

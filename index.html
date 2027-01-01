@@ -27,11 +27,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400..700&display=swap">
 
-<link rel="stylesheet" href="/css/tokens.css?v=contact-pill-5">
-<link rel="stylesheet" href="/css/styles.css?v=contact-pill-5">
+<link rel="stylesheet" href="/css/tokens.css?v=menu-glass-1">
+<link rel="stylesheet" href="/css/styles.css?v=menu-glass-1">
 <script>document.documentElement.classList.add('js');</script>
 
-<link rel="preload" as="image" href="/assets/img/hero-1024.webp?v=carriage" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/hero-mobile-480.webp?v=mobile" type="image/webp" media="(max-width: 640px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/hero-1440.webp?v=carriage-hd" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
 
 <script type="application/ld+json">
 {
@@ -89,15 +90,26 @@
     <div class="hero__media">
       <picture>
         <source
+          media="(max-width: 640px)"
           type="image/webp"
-          srcset="/assets/img/hero-720.webp?v=carriage 720w,
-                  /assets/img/hero-1024.webp?v=carriage 1024w"
+          srcset="/assets/img/hero-mobile-480.webp?v=mobile 480w">
+        <source
+          media="(max-width: 640px)"
+          srcset="/assets/img/hero-mobile-480.jpg?v=mobile 480w">
+        <source
+          type="image/webp"
+          srcset="/assets/img/hero-720.webp?v=carriage-hd 720w,
+                  /assets/img/hero-1080.webp?v=carriage-hd 1080w,
+                  /assets/img/hero-1440.webp?v=carriage-hd 1440w,
+                  /assets/img/hero-2720.webp?v=carriage-hd 2720w"
           sizes="100vw">
-        <img src="/assets/img/hero-1024.jpg?v=carriage"
-             srcset="/assets/img/hero-720.jpg?v=carriage 720w,
-                     /assets/img/hero-1024.jpg?v=carriage 1024w"
+        <img src="/assets/img/hero-1440.jpg?v=carriage-hd"
+             srcset="/assets/img/hero-720.jpg?v=carriage-hd 720w,
+                     /assets/img/hero-1080.jpg?v=carriage-hd 1080w,
+                     /assets/img/hero-1440.jpg?v=carriage-hd 1440w,
+                     /assets/img/hero-2720.jpg?v=carriage-hd 2720w"
              sizes="100vw"
-             width="1024" height="576"
+             width="1440" height="810"
              alt="Illustrated train carriage with a red-haired woman looking out at green fields, a village and mountains"
              fetchpriority="high" decoding="async">
       </picture>
@@ -107,6 +119,7 @@
              disablepictureinpicture
              width="1470" height="630"
              aria-hidden="true">
+        <source src="/assets/video/hero-mobile.mp4?v=mobile" type="video/mp4" media="(max-width: 640px)">
         <source src="/assets/video/hero.mp4?v=global-live" type="video/mp4">
       </video>
       <button class="hero__sound" type="button" aria-pressed="false" hidden>
@@ -461,6 +474,8 @@
 <footer class="site-footer">
   <div class="site-footer__bg" aria-hidden="true">
     <picture>
+      <source media="(max-width: 640px)" type="image/webp" srcset="/assets/img/footer-bg-mobile.webp">
+      <source media="(max-width: 640px)" srcset="/assets/img/footer-bg-mobile.jpg">
       <source type="image/webp" srcset="/assets/img/footer-bg-1440.webp 1440w, /assets/img/footer-bg-2880.webp 2880w" sizes="100vw">
       <img src="/assets/img/footer-bg-1440.jpg" alt="" width="1440" height="539" loading="lazy" decoding="async">
     </picture>

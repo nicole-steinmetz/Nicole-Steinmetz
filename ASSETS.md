@@ -83,8 +83,10 @@ Used on `/pricing/` tabs. Sourced from `nicole-platform-profiles_1.html` (not Fi
 
 | File | Used on | Notes |
 |---|---|---|
-| `hero.mp4` | Home hero | Still stays underneath for LCP + reduced motion |
+| `hero.mp4` | Home hero, wider than 640px | Still stays underneath for LCP + reduced motion |
+| `hero-mobile.mp4` | Home hero, 640px and below | 480×854 portrait clip. Phone still is `hero-mobile-480` |
 | `footer.mp4` | Home footer | Same overlay pattern |
+| `footer-bg-mobile.jpg` | Site footer, 640px and below | 576×1024 portrait still. Phone footer hides the landscape clip |
 | `pricing-netlify-hero.mp4` | `/pricing/netlify/` | 2688×1536 |
 | `pricing-squarespace-hero.mp4` | `/pricing/squarespace/` | 2688×1536 · `nicole-steinmetz-squarespace-design.mp4` |
 
